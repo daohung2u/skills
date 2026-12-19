@@ -6,7 +6,7 @@
 ├── internal/
 │   ├── domain/              # model + logic thuần (vd tính %, sắp xếp)
 │   ├── service/             # use case + interface cần từ bên ngoài
-│   └── infra/               # implement interface: filesystem, OS, cache
+│   └── infra/               # implement interface: filesystem, OS, cache, database
 ├── frontend/src/
 │   ├── api/                 # nơi duy nhất import wailsjs (binding được sinh ra)
 │   ├── features/            # màn hình / tính năng

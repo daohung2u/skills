@@ -9,7 +9,7 @@ Plan cần làm: $ARGUMENTS. Nếu để trống thì lấy plan mới nhất tr
 
 Trước khi bắt đầu, đọc plan, các ADR mà plan link tới, link artifact trong plan, `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, file token, `docs/structure.md`, `docs/coding-standards.md` và `docs/handoff.md` (file nào chưa có thì bỏ qua).
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion`, không viết câu hỏi thành văn bản rồi chờ; session không có tool này thì hỏi bằng chữ như `CLAUDE.md` ghi. Mỗi lần gọi tối đa 4 câu, mỗi câu 2–4 lựa chọn, lựa chọn đề xuất đặt đầu và thêm "(Recommended)". Câu hỏi phải tự đủ ngữ cảnh, vì khi hộp hỏi mở ra user có thể không thấy phần chữ phía trên.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
 
 **Ghi quyết định bằng ADR:** quyết định quan trọng chốt trong lúc code thì ghi ADR ngay, theo mẫu trong `.claude/commands/plan-feature.md`.
 

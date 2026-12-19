@@ -6,7 +6,7 @@ Quy tắc viết code cho project. `/plan-feature`, `/implement` và `/review-im
 - Dễ test, dễ bảo trì, dễ mở rộng hơn là ngắn gọn hay thông minh.
 - Đặt code đúng layer và đúng chiều phụ thuộc trong `docs/structure.md`.
 - Logic nghiệp vụ nằm trong `domain`/`service`, không nằm trong UI hay binding.
-- Phụ thuộc bên ngoài (filesystem, mạng, thời gian, OS) đi qua interface để test thay được bằng fake.
+- Phụ thuộc bên ngoài (filesystem, mạng, thời gian, OS, database) đi qua interface để test thay được bằng fake.
 - Test: happy path viết integration test, còn lại (edge case, lỗi, input sai) viết unit test. Mỗi bug sửa đều kèm test bắt được bug đó.
 - UI chỉ dùng token trong file token (khớp `DESIGN.md`), không hard-code màu, font, spacing.
 - Chữ hiển thị cho user nằm trong file chuỗi riêng, không viết thẳng trong component.

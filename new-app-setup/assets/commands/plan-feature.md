@@ -9,7 +9,7 @@ Tính năng cần lên plan: $ARGUMENTS
 
 Trước khi bắt đầu, đọc `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `docs/structure.md`, `docs/coding-standards.md`, các ADR trong `docs/adr/` và `docs/handoff.md` (file nào chưa có thì bỏ qua). Làm lần lượt từng bước. Bước nào cần user quyết thì hỏi và chờ trả lời rồi mới đi tiếp.
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion`, không viết câu hỏi thành văn bản rồi chờ; session không có tool này thì hỏi bằng chữ như `CLAUDE.md` ghi. Mỗi lần gọi tối đa 4 câu, mỗi câu 2–4 lựa chọn, lựa chọn đề xuất đặt đầu và thêm "(Recommended)". Câu hỏi phải tự đủ ngữ cảnh, vì khi hộp hỏi mở ra user có thể không thấy phần chữ phía trên. Khi dùng skill `grilling` cũng vậy: mỗi vòng hỏi qua `AskUserQuestion`, quá 4 câu thì chia nhiều lần gọi.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
 
 **Ghi quyết định bằng ADR:** mọi quyết định quan trọng chốt trong lúc làm đều ghi thành ADR ngay khi chốt, không đợi đến cuối. Quyết định quan trọng gồm: stack, kiến trúc, layer, thư viện, hướng design, phạm vi, cách giải quyết mâu thuẫn, nợ kỹ thuật chấp nhận. Quyết định nhỏ và dễ đổi (tên biến, chi tiết cài đặt) thì không cần ADR. Dùng skill `domain-modeling` (mattpocock) và ghi theo mẫu sau. `/implement` và `/review-impl` cũng dùng mẫu này.
 - File `docs/adr/NNNN-<tên-ngắn>.md`. Số tăng dần: tìm số lớn nhất đang có rồi cộng 1. Chưa có thư mục thì tạo.
@@ -24,7 +24,7 @@ Dùng skill `grilling` (mattpocock) để phỏng vấn theo từng vòng, mỗi
 ## 2. Vẽ hoặc cập nhật mockup trên Claude artifact
 - Chưa có `PRODUCT.md` hoặc `DESIGN.md` thì làm các bước tạo design system trong `CLAUDE.md` trước. Đã có `DESIGN.md` mà chưa ghi bộ icon hay nguồn illustration, ảnh (kể cả ghi là không dùng) thì làm phần chọn tài nguyên ở bước 2 của mục đó, rồi cập nhật `DESIGN.md` bằng `impeccable`.
 - Dùng skill `impeccable` để thiết kế màn hình theo `DESIGN.md`. Mockup là trang HTML publish thành Claude artifact (đọc `guide` của claude-artifacts trước lần publish đầu). Không dùng được Claude artifact thì dùng skill `open-artifacts` như mục cuối của bước này.
-- Cần tham khảo thêm thì research trên Dribbble và internet, ghi vào `docs/research/design-references.md`; làm theo quy tắc research và cách xem Dribbble trong `CLAUDE.md`.
+- Cần tham khảo thêm thì research trên Dribbble, các trang tham khảo trong `CLAUDE.md` và internet, ghi vào `docs/research/design-references.md`; làm theo quy tắc research và cách xem design trong `CLAUDE.md`.
 - Icon chỉ lấy từ bộ đã chọn trong `DESIGN.md` (chép SVG của icon vào mockup). Màn hình cần illustration hoặc ảnh thì tìm trong nguồn đã chọn và hỏi user trước khi tải. Chỉ tải file thật sự dùng, thu về cỡ hiển thị lớn nhất nhân 2 và nén lại (cần công cụ mà máy chưa có thì hỏi trước khi cài), lưu vào thư mục asset trong `docs/structure.md`, rồi nhúng vào mockup dạng data URI để mockup vẫn là một file tự đủ. Mỗi file một dòng trong `docs/credits.md` (để sau này còn kiểm lại nguồn và license): tên file, link trang gốc, tác giả, license, link license, ngày tải. User bỏ ảnh nào khỏi mockup thì xóa file và dòng đó.
 - Mockup phải có cả các trạng thái biên, không chỉ happy path. Ví dụ: chữ hoặc đường dẫn dài vượt layout (cắt bớt, xuống dòng hay tooltip), số rất lớn hoặc rất nhỏ, danh sách rỗng, rất nhiều mục, đang tải hoặc đang tính, lỗi, không có quyền. Mỗi trạng thái là một khung riêng trong artifact, ghi rõ cách xử lý. Các trạng thái này cũng thành kịch bản UAT và test ở bước 4.
 - Mỗi màn hình có một file nguồn `docs/design/mockups/<màn-hình>.html`. Sửa mockup thì sửa file này rồi publish lên artifact từ chính file đó, để file và artifact luôn giống nhau. Slug, link và file nguồn của từng artifact ghi trong `docs/design/artifacts.md`. Màn hình đã có artifact thì publish version mới lên đúng slug đó, không tạo artifact mới.
@@ -43,6 +43,7 @@ Dùng skill `grilling` (mattpocock) để phỏng vấn theo từng vòng, mỗi
 
 ## 3. Đối chiếu quyết định với code
 - So yêu cầu và design vừa chốt với các ADR trong `docs/adr/`, `docs/structure.md`, `docs/coding-standards.md`, `DESIGN.md` và code hiện có.
+- Tính năng cần lưu dữ liệu mà ADR chưa chốt cách lưu hợp thì chọn theo quy tắc lưu dữ liệu trong `CLAUDE.md`.
 - Liệt kê mọi chỗ mâu thuẫn, ví dụ quyết định cũ nói A mà yêu cầu mới cần B, hoặc code đang làm khác docs.
 - Có mâu thuẫn thì phỏng vấn user từng điểm bằng `AskUserQuestion` (kèm đề xuất). Mỗi mâu thuẫn được giải quyết ghi thành ADR. Nếu kết quả là đổi một quyết định cũ thì ADR cũ chuyển thành `superseded by`.
 

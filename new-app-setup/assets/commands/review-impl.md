@@ -7,7 +7,7 @@ Plan cần review: $ARGUMENTS. Nếu để trống thì lấy plan mới nhất 
 
 Đây là bước 3 trong 3 bước: `/plan-feature` → `/implement <plan>` → `/review-impl <plan>`. Plan chưa code xong thì dừng lại và gợi ý `Bước kế tiếp: /implement <plan>`.
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion`, không viết câu hỏi thành văn bản rồi chờ; session không có tool này thì hỏi bằng chữ như `CLAUDE.md` ghi. Mỗi lần gọi tối đa 4 câu, mỗi câu 2–4 lựa chọn, lựa chọn đề xuất đặt đầu và thêm "(Recommended)". Câu hỏi phải tự đủ ngữ cảnh, vì khi hộp hỏi mở ra user có thể không thấy phần chữ phía trên. Khi dùng skill `grilling` cũng vậy: mỗi vòng hỏi qua `AskUserQuestion`, quá 4 câu thì chia nhiều lần gọi.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
 
 **Trình duyệt:** UAT dùng trình duyệt có sẵn của Claude (tool `mcp__Claude_Browser__*`). User muốn chạy trên Chrome thật của mình thì dùng Claude in Chrome (tool `mcp__claude-in-chrome__*`). Trình duyệt đang dùng không chạy được thì báo user và hỏi bằng `AskUserQuestion` trước khi chuyển sang cái còn lại, không tự đổi. Mở app bằng lệnh Dev trong `CLAUDE.md` rồi vào địa chỉ localhost mà log của nó in ra. Go + Wails: `wails dev`, mặc định `http://localhost:34115`, ở đó frontend vẫn gọi được về Go qua binding. HTML: `npm run dev`, mặc định `http://localhost:5173`. Phần so design thì chụp cả mockup lẫn app bằng `impeccable shot` (nó tự chạy trình duyệt riêng), không chụp bằng trình duyệt của Claude, vì hai cách chụp cho ảnh khác nhau. Trình duyệt của Claude chỉ dùng cho UAT và cho các trạng thái mà plan ghi là so bằng mắt.
 
