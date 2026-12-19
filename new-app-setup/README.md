@@ -24,7 +24,7 @@ The skill writes the ground rules and the commands. It does not write feature co
 
    | File | Purpose |
    |---|---|
-   | `CLAUDE.md` | Principles (testable, maintainable, layered), test rules (integration for the happy path, unit for the rest), design-system rules, how to ask the user, tech-debt rule, stack commands |
+   | `CLAUDE.md` | Principles (testable, maintainable, layered), test rules (integration for the happy path, unit for the rest), design-system rules (including one free icon set, illustration source and photo source, licensed for commercial use without attribution), how to ask the user, tech-debt rule, stack commands |
    | `docs/structure.md` | Folder layout, the role of each layer and the dependency direction |
    | `docs/coding-standards.md` | Coding standards, with a "lessons from review" section that grows over time |
    | `.claude/commands/plan-feature.md` | Interview, mockup on a Claude artifact, plan as `.md` and `.html`. Stops at an approved plan |

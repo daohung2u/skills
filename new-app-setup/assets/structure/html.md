@@ -9,6 +9,7 @@
 │   ├── adapters/            # implement interface: fetch, storage, browser API
 │   ├── styles/tokens.css    # file token: CSS variables khớp DESIGN.md, nơi duy nhất định nghĩa màu/font/spacing
 │   ├── strings/             # chữ hiển thị cho user, tách khỏi component
+│   ├── assets/              # illustration và ảnh đã tải (đã nén); nguồn và license ở docs/credits.md
 │   └── ui/
 │       ├── pages/           # màn hình
 │       └── components/      # UI tái sử dụng, theo DESIGN.md
@@ -25,6 +26,7 @@
     ├── doc-tokens.json      # token cho md-document-html, lấy từ DESIGN.md
     ├── adr/                 # ADR: mỗi quyết định một file NNNN-<tên>.md
     ├── handoff.md
+    ├── credits.md           # mỗi illustration, ảnh đã tải: link gốc, tác giả, license, link license, ngày tải
     ├── plans/               # mỗi tính năng một plan: YYYY-MM-DD-<tên>.md + bản .html, có Trạng thái ở đầu, mục Review ở cuối; sơ đồ ở <tên>-diagrams/, ảnh UAT ở <tên>-uat/
     ├── design/artifacts.md  # slug/url, link artifact (Claude hoặc Open Artifacts) và file nguồn của từng mockup, các lỗi polish đã sửa
     ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact) và bản đồ vùng <màn-hình>.regions/

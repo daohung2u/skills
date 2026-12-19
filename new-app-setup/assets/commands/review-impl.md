@@ -34,7 +34,7 @@ So code với plan và các file trên. Mỗi finding ghi rõ: file:dòng, vấn
 - Kịch bản UAT nào chưa có test. Happy path đã có integration test chưa, edge case đã có unit test chưa.
 - Code có đặt sai layer hay phụ thuộc sai chiều không (theo `docs/structure.md`).
 - Có vi phạm `docs/coding-standards.md` không, nhất là các bài học cũ bị lặp lại.
-- UI có dùng giá trị ngoài `DESIGN.md` hoặc file token không. Vùng nào giống mockup dưới 95% (theo bảng điểm ở bước 1).
+- UI có dùng giá trị ngoài `DESIGN.md` hoặc file token không. Có icon ngoài bộ đã chọn, hay illustration, ảnh thiếu dòng trong `docs/credits.md` không. Vùng nào giống mockup dưới 95% (theo bảng điểm ở bước 1).
 - Kịch bản UAT nào không đạt khi chạy bằng trình duyệt.
 - Code có làm khác ADR không. Có quyết định hoặc nợ kỹ thuật mới chưa có ADR không.
 - Code có dễ test, dễ bảo trì, dễ mở rộng không.
