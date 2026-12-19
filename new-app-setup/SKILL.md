@@ -84,7 +84,7 @@ npm ci --prefix .claude/skills/md-document-html/scripts
 npx skills add cathrynlavery/diagram-design --skill diagram-design -p -a claude-code -y
 ```
 
-Vai trò (nói với user khi hỏi cài): `impeccable` tạo design system (`PRODUCT.md`, `DESIGN.md`); `grilling`, `tdd`, `domain-modeling`, `research` để phỏng vấn, TDD, ghi ADR, research; `md-document-html` xuất docs, plan, handoff, ADR ra HTML (`npm ci` cài thư viện builder của nó cần); `diagram-design` vẽ sơ đồ trong plan. Chỉ lấy 4 skill trên của `mattpocock/skills`, vì repo có skill (`implement`, `handoff`, `code-review`) trùng với command của project. `diagram-design` không cần Playwright cho Python: `/plan-feature` có cách chụp dự phòng.
+Vai trò (nói với user khi hỏi cài): `impeccable` tạo design system (`PRODUCT.md`, `DESIGN.md`); `grilling`, `tdd`, `domain-modeling`, `research` để phỏng vấn, TDD, ghi ADR, research; `md-document-html` xuất docs, plan, handoff, ADR ra HTML (`npm ci` cài thư viện builder của nó cần); `diagram-design` vẽ sơ đồ nghiệp vụ trong plan. Chỉ lấy 4 skill trên của `mattpocock/skills`, vì repo có skill (`implement`, `handoff`, `code-review`) trùng với command của project. `diagram-design` không cần Playwright cho Python: `/plan-feature` có cách chụp dự phòng.
 
 **Open Artifacts (dự phòng cho Claude artifact):** `/plan-feature` đưa mockup lên Claude artifact. Chỉ khi session không có tool publish Claude artifact (hiện là `mcp__claude-artifacts__publish_files`, tìm cả trong danh sách tool hoãn tải) hoặc tool đó báo lỗi đăng nhập hay bị chặn, thì hỏi user có cài skill [Open Artifacts](https://github.com/openartifactsai/open-artifacts) không (cần Node.js 22.18+). Đồng ý thì chạy ở thư mục gốc:
 

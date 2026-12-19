@@ -31,7 +31,7 @@
 
 ## Quy trình làm tính năng
 Ba bước, mỗi bước kết thúc bằng gợi ý bước kế tiếp kèm đường dẫn plan:
-1. `/plan-feature <tính năng>`: phỏng vấn làm rõ yêu cầu, vẽ mockup trên Claude artifact (không có thì dùng skill `open-artifacts`) rồi polish bằng `impeccable`, đối chiếu quyết định với code, phỏng vấn UAT, ghi plan vào `docs/plans/` (`.md` và `.html`, kèm sơ đồ vẽ bằng `diagram-design` khi cần). Dừng khi user duyệt plan, không viết code.
+1. `/plan-feature <tính năng>`: phỏng vấn làm rõ yêu cầu, vẽ mockup trên Claude artifact (không có thì dùng skill `open-artifacts`) rồi polish bằng `impeccable`, đối chiếu quyết định với code, phỏng vấn UAT, ghi plan vào `docs/plans/` (`.md` và `.html`, kèm sơ đồ nghiệp vụ vẽ bằng `diagram-design` khi cần). Dừng khi user duyệt plan, không viết code.
 2. `/implement <plan>`: code theo plan đã duyệt bằng `tdd`, chạy test liên quan sau mỗi phần, so từng vùng UI với mockup (giống từ 95%), chạy UAT tự động bằng trình duyệt, cập nhật handoff, xuất HTML. Không sửa `DESIGN.md` và không chạy toàn bộ test.
 3. `/review-impl <plan>`: review code so với plan, chạy lại UAT và kiểm tra design bằng trình duyệt, phỏng vấn user về từng finding, sửa các finding được đồng ý, ghi bài học vào `docs/coding-standards.md`.
 

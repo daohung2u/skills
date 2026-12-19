@@ -18,7 +18,7 @@ The skill writes the ground rules and the commands. It does not write feature co
    - [`impeccable`](https://github.com/pbakaus/impeccable) for the design system (`PRODUCT.md`, `DESIGN.md`);
    - `grilling`, `tdd`, `domain-modeling` and `research` from [`mattpocock/skills`](https://github.com/mattpocock/skills) for interviews, TDD, ADRs and research;
    - [`md-document-html`](../md-document-html/) to export docs, plans, handoffs and ADRs to HTML;
-   - [`diagram-design`](https://github.com/cathrynlavery/diagram-design) for diagrams in plans;
+   - [`diagram-design`](https://github.com/cathrynlavery/diagram-design) for business-flow diagrams in plans;
    - [`open-artifacts`](https://github.com/openartifactsai/open-artifacts) only as a fallback when the session cannot publish Claude artifacts.
 4. **Writes the project files:**
 
