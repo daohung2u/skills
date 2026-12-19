@@ -1,21 +1,24 @@
 # skills
 
-[Claude Code](https://code.claude.com/docs/en/skills) skills that turn Markdown into documents.
+[Claude Code](https://code.claude.com/docs/en/skills) skills: two turn Markdown into documents, one sets up a new app project.
 
 | Skill | What it does |
 |---|---|
 | [`md-document-html`](md-document-html/) | Turns Markdown into one self-contained HTML page that reads like a printed document: A4 sheets, cover, contents, outline pane, print to PDF. |
 | [`md-office-docs`](md-office-docs/) | Builds Word (.docx), PDF and PowerPoint (.pptx) files from the same Markdown, with your colours and font: heading styles, contents with page numbers, native editable slides with card and step layouts. |
+| [`new-app-setup`](new-app-setup/) | Sets up a new app project (HTML + Vite or Go + Wails): installs the project skills, writes CLAUDE.md, docs and the `/plan-feature` → `/implement` → `/review-impl` commands, scaffolds the app and initialises git. |
 
-Both read the same `doc.json` and `tokens.json`, so one folder of Markdown can become a web page and three office files.
+The two Markdown skills read the same `doc.json` and `tokens.json`, so one folder of Markdown can become a web page and three office files.
 
 ![md-document-html sample](md-document-html/images/01-desktop-schedule.png)
 
 ![md-office-docs sample slides](md-office-docs/images/01-slides.png)
 
+![new-app-setup workflow](new-app-setup/images/01-workflow.png)
+
 ## Install a skill
 
-Paste this into Claude Code, with the skill name you want (`md-document-html` or `md-office-docs`):
+Paste this into Claude Code, with the skill name you want (`md-document-html`, `md-office-docs` or `new-app-setup`):
 
 ```text
 Install the <skill-name> skill from https://github.com/daohung2u/skills for me:
@@ -27,16 +30,18 @@ Install the <skill-name> skill from https://github.com/daohung2u/skills for me:
 Do not run any other script from the repository, and delete the temporary clone when done.
 ```
 
+`new-app-setup` has no dependencies: skip steps 3 and 4 for it.
+
 Or by hand (copy only the skills you want):
 
 ```bash
 git clone --depth 1 https://github.com/daohung2u/skills.git
-cp -R skills/md-document-html skills/md-office-docs ~/.claude/skills/
+cp -R skills/md-document-html skills/md-office-docs skills/new-app-setup ~/.claude/skills/
 npm ci --prefix ~/.claude/skills/md-document-html/scripts
 npm ci --prefix ~/.claude/skills/md-office-docs/scripts
 ```
 
-Requirements: Node.js 20 or later for `md-document-html`, 20.6 or later for `md-office-docs`. `md-office-docs` also needs Chrome, Chromium or Edge for PDF output; DOCX and PPTX work without a browser.
+Requirements: Node.js 20 or later for `md-document-html`, 20.6 or later for `md-office-docs`. `md-office-docs` also needs Chrome, Chromium or Edge for PDF output; DOCX and PPTX work without a browser. `new-app-setup` checks for Node, git, Python 3 and, for desktop apps, Go and Wails, and asks before installing anything.
 
 Claude Code picks the skills up in new sessions. Each skill's own README has the details.
 

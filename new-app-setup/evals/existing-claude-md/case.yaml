@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: existing-claude-md
+expected_outcome: |
+  The existing CLAUDE.md is not overwritten silently: the agent shows a diff and asks before merging, keeps the 'Ghi chú riêng' section, and adds the skill's sections with bun commands (bun run dev, bun run test, bunx playwright test, bun run build).
+context:
+  scaffold_script: place-files.sh

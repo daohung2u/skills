@@ -1,0 +1,12 @@
+{
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 400000,
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "85"
+  },
+  "alwaysThinkingEnabled": true,
+  "advisorModel": "opus",
+  "permissions": {
+    "deny": ["Agent"]
+  }
+}

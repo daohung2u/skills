@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: html-pnpm-new-project
+expected_outcome: |
+  The project gets CLAUDE.md with the HTML stack section using pnpm commands (pnpm run dev, pnpm run test, pnpm exec playwright test, pnpm run build), docs/structure.md with the HTML tree, docs/coding-standards.md, the three commands and .claude/settings.json; no app command uses npm/npx; installs are skipped and the skipped commands are listed for the user.

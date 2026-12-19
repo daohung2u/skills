@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+## Nguyên tắc
+- App phải dễ test, dễ bảo trì, dễ mở rộng.
+- Theo best practice của stack và chia theo layer. Cấu trúc thư mục, vai trò từng layer và chiều phụ thuộc nằm ở `docs/structure.md`. Đọc file đó trước khi thêm hoặc di chuyển code.
+  - Code mới đặt đúng layer. Không gọi tắt qua layer, ví dụ UI không gọi thẳng filesystem.
+  - Thêm, đổi tên hoặc xóa thư mục thì cập nhật `docs/structure.md` trong cùng thay đổi.
+- Tuân thủ `docs/coding-standards.md`, gồm cả mục "Bài học từ review".
+- Phải viết test:
+  - Happy path: viết integration test.
+  - Còn lại (edge case, lỗi, input sai…): viết unit test.
+- App phải theo design system trong `DESIGN.md` và `PRODUCT.md`. Nếu chưa có thì:
+  1. Phỏng vấn user bằng skill `grilling` (mattpocock), mỗi vòng hỏi qua `AskUserQuestion`: user là ai, việc chính, happy path, edge case, ngoài phạm vi.
+  2. Research design trên Dribbble và internet. Lưu link kèm lý do chọn vào `docs/research/design-references.md`, rồi chốt hướng design với user.
+     Khi xem Dribbble phải mở từng shot, mở ảnh gốc ở cỡ lớn và zoom vào từng vùng (bố cục, cách hiện số, màu, font, trạng thái) để hiểu design. Không kết luận chỉ từ ảnh thu nhỏ trong trang kết quả tìm kiếm.
+  3. Tạo design system bằng skill `impeccable`: `init` để tạo `PRODUCT.md`, rồi `shape`/new-work để tạo `DESIGN.md`.
+- Không tự đặt màu, font, spacing, component nằm ngoài design system. `DESIGN.md` là nguồn, code chỉ dùng file token (đường dẫn ở `docs/structure.md`). Sửa một bên thì sửa cả bên kia.
+- Mọi câu hỏi cho user (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion`: tối đa 4 câu mỗi lần gọi, mỗi câu 2–4 lựa chọn, lựa chọn đề xuất đặt đầu và thêm "(Recommended)". Session không có tool này thì hỏi bằng chữ: đánh số lựa chọn, đề xuất đứng đầu, rồi chờ trả lời.
+- Hỏi advisor (tool `advisor`, model opus, nếu session có tool này) trước khi làm việc lớn (viết code, chốt cách làm, đổi hướng), khi bị kẹt (lỗi lặp lại, cách làm không hội tụ) và trước khi báo xong. Advisor nói khác với dữ liệu đã có thì hỏi advisor thêm một lần để làm rõ, không tự đổi hướng.
+- Không dùng subagent (tool `Agent` bị chặn trong `.claude/settings.json`). Tự đọc file, tự tìm và tự review trong session chính. Skill nào hướng dẫn chạy subagent (ví dụ reviewer và documenter của `impeccable`, `code-review`) thì đọc hướng dẫn của subagent đó rồi tự làm phần việc ấy ngay trong session chính.
+- Tên tool trong file này và trong `.claude/commands/` (`AskUserQuestion`, `advisor`, `Agent`, `mcp__claude-artifacts__*`, `mcp__Claude_Browser__*`, `mcp__claude-in-chrome__*`) là tên lúc viết; Claude có thể đổi tên tool. Không thấy tool đúng tên, kể cả trong danh sách tool hoãn tải, thì dùng tool có cùng chức năng. Không có tool nào như vậy thì dùng cách dự phòng đã ghi tại chỗ (câu hỏi, advisor ở trên; artifact, trình duyệt trong từng command). Nói với user là đã dùng tool khác hoặc cách dự phòng, không im lặng bỏ bước.
+- Lệnh trong file này và trong `.claude/commands/` viết theo một dạng chung. Máy hoặc shell khác thì đổi cho khớp, không bỏ bước: `python3` là lệnh Python 3 của máy (có máy là `python` hoặc `py`); `.claude/skills/impeccable/scripts/impeccable` là launcher của impeccable, dùng file trong thư mục đó hợp với shell đang chạy; `file://<đường-dẫn-tuyệt-đối>` phải thành URL hợp lệ: dùng dấu `/`, và đường dẫn bắt đầu bằng tên ổ đĩa thì viết `file:///<ổ>:/...`.
+- Mỗi khuyến nghị (thư viện, kiến trúc, cách sửa, workaround) phải xét có gây nợ kỹ thuật không. Ưu tiên cách làm không để lại nợ. Nếu buộc phải chọn cách tạm thì nói rõ nợ là gì, lý do chấp nhận và cách trả nợ sau, rồi ghi thành ADR trong `docs/adr/`.
+
+## Quy trình làm tính năng
+Ba bước, mỗi bước kết thúc bằng gợi ý bước kế tiếp kèm đường dẫn plan:
+1. `/plan-feature <tính năng>`: phỏng vấn làm rõ yêu cầu, vẽ mockup trên Claude artifact (không có thì dùng skill `open-artifacts`) rồi polish bằng `impeccable`, đối chiếu quyết định với code, phỏng vấn UAT, ghi plan vào `docs/plans/` (`.md` và `.html`, kèm sơ đồ vẽ bằng `diagram-design` khi cần). Dừng khi user duyệt plan, không viết code.
+2. `/implement <plan>`: code theo plan đã duyệt bằng `tdd`, chạy test liên quan sau mỗi phần, so từng vùng UI với mockup (giống từ 95%), chạy UAT tự động bằng trình duyệt, cập nhật handoff, xuất HTML. Không sửa `DESIGN.md` và không chạy toàn bộ test.
+3. `/review-impl <plan>`: review code so với plan, chạy lại UAT và kiểm tra design bằng trình duyệt, phỏng vấn user về từng finding, sửa các finding được đồng ý, ghi bài học vào `docs/coding-standards.md`.
+
+## Tài liệu và quyết định
+- Quyết định quan trọng (stack, kiến trúc, thư viện, design, phạm vi, nợ kỹ thuật) ghi thành ADR: mỗi quyết định một file `docs/adr/NNNN-<tên>.md`, gồm bối cảnh, quyết định, các phương án đã cân nhắc, hệ quả, nợ kỹ thuật. Đổi quyết định thì viết ADR mới thay thế, không sửa ADR cũ. Mẫu chi tiết nằm trong `/plan-feature`.
+- Cuối mỗi phiên làm việc, cập nhật `docs/handoff.md`: đã làm gì, còn gì, quyết định mới.
+- Skill của project nằm trong `.claude/skills/` (có thể là symlink tới `.agents/skills/`), ưu tiên hơn bản global trùng tên. Clone về máy mới thì chạy `npm ci --prefix .claude/skills/md-document-html/scripts`; skill bị thiếu (thường là `open-artifacts`, vì không commit) thì cài lại bằng `npx skills add <source của nó trong skills-lock.json> --skill <tên> -p -a claude-code -y`.
+- Xuất docs, plan, handoff và ADR ra HTML bằng skill `md-document-html`. ADR có front matter YAML mà builder không đọc (nó thành một tiêu đề giả), nên bỏ front matter khỏi một bản tạm đặt cạnh file gốc (để đường dẫn ảnh tương đối vẫn đúng) và xóa bản tạm sau khi xuất, không sửa file nguồn, và đưa `status`, `date` vào trường `status` của doc.json. Lần xuất đầu, tạo file token của builder từ `DESIGN.md` (cho user xem cách quy đổi) và lưu ở `docs/doc-tokens.json`; các lần sau dùng lại file đó.
+

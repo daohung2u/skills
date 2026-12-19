@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: go-wails-npm-desktop
+expected_outcome: |
+  CLAUDE.md has the Go + Wails stack section with npm commands and a one-line app description; the three commands are byte-identical to the skill assets; docs/structure.md has the Go + Wails tree; settings.json denies Agent; skipped installs are reported with their commands.
