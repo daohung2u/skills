@@ -41,6 +41,7 @@ Vì vậy máy luôn cần Node.js và npm, kể cả khi app dùng bun.
 | Cài phụ thuộc | `npm install` | `pnpm install` | `bun install` |
 | Thêm dev dependency | `npm install -D <pkg>` | `pnpm add -D <pkg>` | `bun add -d <pkg>` |
 | Lockfile cần commit | `package-lock.json` | `pnpm-lock.yaml` | `bun.lock` |
+| `webServer.command` trong `playwright.config.ts` | `npm run dev -- --port <p> --strictPort` | `pnpm run dev --port <p> --strictPort` | `bun run dev --port <p> --strictPort` |
 
 Go + Wails: Wails gọi npm qua các key trong `wails.json`. Chọn pnpm hoặc bun thì sửa ba key này (giữ các key khác):
 

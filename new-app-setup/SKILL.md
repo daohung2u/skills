@@ -147,7 +147,22 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
    - Chưa tạo file token: nó được tạo cùng `DESIGN.md` khi làm design system.
    - Go + Wails dùng pnpm/bun: sửa `frontend:install`, `frontend:build`, `frontend:dev:watcher` trong `wails.json` theo `references/package-managers.md`.
    - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`).
-   - Tách hai loại test để công cụ này không chạy test của công cụ kia: tạo `playwright.config.ts` với `testDir` là thư mục e2e trong `docs/structure.md` (Go + Wails: `frontend/playwright.config.ts`, `testDir: './tests/e2e'`), và cho Vitest chỉ lấy `src/**/*.test.{ts,tsx}` (`test.include` trong `vite.config`).
+   - Tách hai loại test để công cụ này không chạy test của công cụ kia: Vitest chỉ lấy `src/**/*.test.{ts,tsx}` (`test.include` trong `vite.config`), Playwright chỉ lấy thư mục e2e trong `docs/structure.md`.
+   - Tạo `playwright.config.ts` (Go + Wails: `frontend/playwright.config.ts`) để Playwright tự bật dev server của Vite trước khi test; không có thì test e2e đầu tiên không có app nào để mở. Lệnh `command` theo PM ở `references/package-managers.md`, ví dụ npm:
+     ```ts
+     import { defineConfig } from '@playwright/test'
+     const port = 5173
+     export default defineConfig({
+       testDir: './tests/e2e',
+       use: { baseURL: `http://localhost:${port}` },
+       webServer: {
+         command: `npm run dev -- --port ${port} --strictPort`,
+         url: `http://localhost:${port}`,
+         reuseExistingServer: !process.env.CI,
+       },
+     })
+     ```
+     `--strictPort` làm Vite báo lỗi khi cổng bận, thay vì chạy sang cổng khác trong khi Playwright vẫn chờ cổng cũ. `reuseExistingServer` dùng lại server đang chạy trên máy (ví dụ Vite do `wails dev` bật). Go + Wails: server này chỉ có frontend, chưa có binding Go, nên test e2e mở màn hình bằng `?state=` với dữ liệu fake như `/plan-feature` ghi, còn luồng thật qua Go do `go test -tags=integration` kiểm. Tính năng nào cần test e2e với binding thật thì plan chọn chạy qua `wails dev` (cổng 34115) và ghi ADR.
 5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
 
 ## 9. Khởi tạo git
