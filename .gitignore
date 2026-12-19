@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+
+# Kết quả claude plugin eval (có đường dẫn máy, không commit)
+new-app-setup/evals/results/
