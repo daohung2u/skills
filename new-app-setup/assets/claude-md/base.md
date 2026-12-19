@@ -11,7 +11,7 @@
   - Còn lại (edge case, lỗi, input sai…): viết unit test.
 - App phải theo design system trong `DESIGN.md` và `PRODUCT.md`. Nếu chưa có thì:
   1. Phỏng vấn user bằng skill `grilling` (mattpocock), mỗi vòng hỏi qua `AskUserQuestion`: user là ai, việc chính, happy path, edge case, ngoài phạm vi.
-  2. Research design trên Dribbble và internet. Lưu link kèm lý do chọn vào `docs/research/design-references.md`, rồi chốt hướng design với user.
+  2. Research design trên Dribbble và internet, so và ghi lại theo quy tắc research ở dưới, rồi chốt hướng design với user.
      Khi xem Dribbble phải mở từng shot, mở ảnh gốc ở cỡ lớn và zoom vào từng vùng (bố cục, cách hiện số, màu, font, trạng thái) để hiểu design. Không kết luận chỉ từ ảnh thu nhỏ trong trang kết quả tìm kiếm.
      Trong bước này cũng chọn tài nguyên miễn phí hợp với hướng design: một bộ icon (có package cài được bằng package manager của project), một nguồn hoặc phong cách illustration, một nguồn ảnh. App không cần loại nào thì ghi là không dùng.
      - Tìm trên internet trước và so ứng viên mỗi loại theo quy tắc research ở dưới, xét độ hợp với hướng design (nét, độ dày, góc bo, có đủ icon app cần, phong cách). Không mặc định lấy nguồn quen.
