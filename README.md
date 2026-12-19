@@ -24,13 +24,11 @@ Paste this into Claude Code, with the skill name you want (`md-document-html`, `
 Install the <skill-name> skill from https://github.com/daohung2u/skills for me:
 1. Clone the repository with --depth 1 into a temporary folder.
 2. Copy its <skill-name> folder to ~/.claude/skills/<skill-name>. If that folder already exists, ask me before replacing it.
-3. Run: npm ci --prefix ~/.claude/skills/<skill-name>/scripts
+3. If ~/.claude/skills/<skill-name>/scripts/package.json exists, run: npm ci --prefix ~/.claude/skills/<skill-name>/scripts. Otherwise skip steps 3 and 4.
 4. Run the skill's tests: npm test --prefix ~/.claude/skills/<skill-name>/scripts
 5. Tell me the test result.
 Do not run any other script from the repository, and delete the temporary clone when done.
 ```
-
-`new-app-setup` has no dependencies: skip steps 3 and 4 for it.
 
 Or by hand (copy only the skills you want):
 
