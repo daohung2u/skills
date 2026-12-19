@@ -113,7 +113,7 @@ Sinh vào một thư mục tạm **ngoài** project (dùng lệnh Python tìm đ
 python3 <skill-dir>/scripts/render_project_files.py --stack <go-wails|html> --pm <npm|pnpm|bun> --out <thư-mục-tạm>
 ```
 
-Script ghép file từ `assets/` và đổi lệnh theo PM. Thoát mã 2 thì sửa tay các dòng nó in ra theo `references/package-managers.md`. Ngoài lệnh theo PM và hai chỗ chỉnh theo app ở dưới, không sửa câu chữ trong các file này: ba command dựa vào nhau theo đúng tên mục và đường dẫn.
+Script ghép file từ `assets/` và đổi lệnh theo PM. Thoát mã 2 thì sửa tay các dòng nó in ra theo `references/package-managers.md`. Ngoài lệnh theo PM, hai chỗ chỉnh theo app ở dưới và việc cập nhật `docs/structure.md` ở bước 8, không sửa câu chữ trong các file này: ba command dựa vào nhau theo đúng tên mục và đường dẫn.
 
 **Không có Python:** ghép `assets/claude-md/base.md` + `stack-<stack>.md` thành `CLAUDE.md`, `assets/structure/base.md` + `<stack>.md` thành `docs/structure.md`, chép nguyên `coding-standards.md` vào `docs/`, `commands/*.md` vào `.claude/commands/`, `settings.json` vào `.claude/`; pnpm/bun thì đổi lệnh theo `references/package-managers.md`.
 
@@ -144,10 +144,10 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
    - Với pnpm/bun, không chép `package-lock.json` của template.
 4. Sắp lại theo `docs/structure.md`:
    - Tạo các thư mục layer và bỏ code mẫu của template.
-   - File token chưa có thì để trống; nó được tạo cùng `DESIGN.md` khi làm design system.
+   - Chưa tạo file token: nó được tạo cùng `DESIGN.md` khi làm design system.
    - Go + Wails dùng pnpm/bun: sửa `frontend:install`, `frontend:build`, `frontend:dev:watcher` trong `wails.json` theo `references/package-managers.md`.
    - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`).
-   - Tách hai loại test để công cụ này không chạy test của công cụ kia: tạo `playwright.config.ts` với `testDir` là thư mục e2e trong `docs/structure.md` (Go + Wails: `frontend/playwright.config.ts`, `testDir: './tests/e2e'`), và cho Vitest chỉ lấy `src/**/*.test.ts` (`test.include` trong `vite.config`).
+   - Tách hai loại test để công cụ này không chạy test của công cụ kia: tạo `playwright.config.ts` với `testDir` là thư mục e2e trong `docs/structure.md` (Go + Wails: `frontend/playwright.config.ts`, `testDir: './tests/e2e'`), và cho Vitest chỉ lấy `src/**/*.test.{ts,tsx}` (`test.include` trong `vite.config`).
 5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
 
 ## 9. Khởi tạo git

@@ -14,9 +14,9 @@ Plan cần review: $ARGUMENTS. Nếu để trống thì lấy plan mới nhất 
 **CLI của impeccable:** các lệnh `impeccable shot`, `impeccable comp-spec`, `impeccable comp-diff` và `impeccable detect` dưới đây là CLI nằm trong thư mục skill, không có trong PATH. Chạy từ thư mục gốc của project bằng `.claude/skills/impeccable/scripts/impeccable <lệnh>` (skill cài trong project); project không cài skill này thì dùng `scripts/impeccable` trong thư mục skill impeccable mà session đang dùng (bản global thường ở `~/.claude/skills/impeccable/`).
 
 ## 1. Đọc lại
-- Đọc plan, các ADR mà plan link tới, `CLAUDE.md`, `docs/structure.md`, `docs/coding-standards.md`, `DESIGN.md` và file token.
+- Đọc plan, các ADR mà plan link tới, `CLAUDE.md`, `docs/structure.md`, `docs/coding-standards.md`, `DESIGN.md`, file token và `docs/handoff.md`.
 - Đọc code đã thay đổi cho tính năng này: `git diff <Commit gốc>` theo commit ghi ở đầu plan (gồm cả thay đổi chưa commit và file mới, xem thêm `git status`), hoặc các file liệt kê trong plan nếu project không dùng git.
-- Chạy toàn bộ test và ghi kết quả thật.
+- Chạy toàn bộ test (mọi lệnh test trong mục "Stack và lệnh" của `CLAUDE.md`) và ghi kết quả thật.
 - Chạy lại UAT tự động: mở app bằng trình duyệt, đi từng kịch bản UAT trong plan, chụp ảnh làm bằng chứng và lưu như ở `/implement` (`docs/plans/<tên-plan>-uat/`).
 - Kiểm tra UI đúng design: mở app bằng lệnh Dev (xem mục Trình duyệt), so từng vùng nhỏ của mọi trạng thái có trong mockup đã duyệt (trống, lỗi, đang tải, không có quyền, tên dài…), mỗi vùng giống từ 95% trở lên. Mockup và app đều mở riêng được từng trạng thái bằng `?state=<trạng-thái>&theme=<light|dark>`; danh sách trạng thái, nền, cỡ cửa sổ và bản đồ vùng `docs/design/mockups/<màn-hình>.regions/<trạng-thái>.json` ghi trong plan (xem `/plan-feature`). Chụp mockup từ file nguồn đã publish lên artifact, không chụp trang artifact trên claude.ai vì trang đó cần đăng nhập. Chụp cả hai bằng cùng công cụ và cùng cỡ cửa sổ. Với từng trạng thái và từng nền (`<nền>` là `light` hoặc `dark`), `<thư-mục>` là `.impeccable/review/<màn-hình>/<trạng-thái>-<nền>`:
   ```

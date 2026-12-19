@@ -35,5 +35,5 @@
     └── research/
 ```
 - Unit test Go đặt cạnh file (`*_test.go`). Integration test dùng build tag `integration` (`*_integration_test.go`).
-- Unit test frontend đặt cạnh file (`*.test.ts`).
+- Unit test frontend đặt cạnh file (`*.test.ts`, hoặc `*.test.tsx` với component React).
 

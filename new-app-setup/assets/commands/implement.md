@@ -24,7 +24,7 @@ Trước khi bắt đầu, đọc plan, các ADR mà plan link tới, link artif
 
 ## 2. Làm
 - Code theo các bước trong plan, dùng skill `tdd` (mattpocock): viết test trước, chạy cho đỏ, code cho xanh, rồi refactor. Happy path viết integration test, edge case viết unit test, đúng danh sách test trong plan.
-- Code xong mỗi phần (một bước trong plan) thì chạy ngay các test liên quan tới phần đó: unit test và integration test của package hoặc component vừa sửa (lệnh test ở `CLAUDE.md`, giới hạn vào phần vừa sửa; ví dụ Go + Wails: `go test ./internal/<package>/...`, `npm --prefix frontend test -- <file>`; HTML: `npm test -- <file>`). Test xanh rồi mới sang phần kế tiếp.
+- Code xong mỗi phần (một bước trong plan) thì chạy ngay các test liên quan tới phần đó: unit test và integration test của package hoặc component vừa sửa (lệnh test ở `CLAUDE.md`, giới hạn vào phần vừa sửa; ví dụ Go + Wails: `go test -tags=integration ./internal/<package>/...` (có tag mới chạy cả integration test), `npm --prefix frontend test -- <file>`; HTML: `npm test -- <file>`). Test xanh rồi mới sang phần kế tiếp.
 - Tuân thủ `CLAUDE.md`, `docs/structure.md`, `docs/coding-standards.md`, `DESIGN.md` và file token. UI phải khớp artifact đã duyệt trong plan.
 - Thêm, đổi tên hoặc xóa thư mục thì cập nhật `docs/structure.md`.
 - Icon dùng bộ ghi trong `DESIGN.md`; `DESIGN.md` chưa ghi bộ icon thì dừng và quay về `/plan-feature`. Project chưa cài package của bộ đó thì hỏi user rồi cài bằng package manager của project; import từng icon để bản build chỉ có icon được dùng. Illustration và ảnh chỉ dùng file có sẵn trong thư mục asset và có dòng trong `docs/credits.md`; cần ảnh mới thì quay về `/plan-feature`.

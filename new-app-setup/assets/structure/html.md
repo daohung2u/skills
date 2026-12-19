@@ -32,4 +32,4 @@
     ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact) và bản đồ vùng <màn-hình>.regions/
     └── research/
 ```
-- Unit test (Vitest) đặt cạnh file (`*.test.ts`).
+- Unit test (Vitest) đặt cạnh file (`*.test.ts`, hoặc `*.test.tsx` với component React).
