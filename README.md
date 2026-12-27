@@ -19,6 +19,12 @@ The two Markdown skills read the same `doc.json` and `tokens.json`, so one folde
 
 ![new-app-setup workflow](new-app-setup/images/01-workflow.png)
 
+![image-research zooming in on candidate photos](image-research/images/02-zoomed-crops.jpg)
+
+![ui-research reference sheet](ui-research/images/01-reference-sheet.jpg)
+
+![verify-ui comparing a design with the running app](verify-ui/images/01-mobile-spacing.png)
+
 ## Install a skill
 
 Paste this into Claude Code, with the skill name you want (`md-document-html`, `md-office-docs`, `new-app-setup`, `image-research`, `ui-research` or `verify-ui`):
@@ -44,7 +50,7 @@ npm ci --prefix ~/.claude/skills/md-office-docs/scripts
 
 Requirements: Node.js 20 or later for `md-document-html`, 20.6 or later for `md-office-docs`. `md-office-docs` also needs Chrome, Chromium or Edge for PDF output; DOCX and PPTX work without a browser. `new-app-setup` checks for Node, git, Python 3 and, for desktop apps, Go and Wails, and asks before installing anything. `image-research` builds its contact-sheet tool with `swiftc` from the Xcode Command Line Tools on macOS and uses ImageMagick elsewhere; `ui-research` uses the same tool when both are installed. `verify-ui` needs macOS, Node.js and Google Chrome; mobile apps also need Xcode and [Maestro](https://maestro.dev).
 
-Claude Code picks the skills up in new sessions. Each skill's own README has the details; [`image-research`](image-research/SKILL.md), [`ui-research`](ui-research/SKILL.md) and [`verify-ui`](verify-ui/SKILL.md) have no README, so read their SKILL.md.
+Claude Code picks the skills up in new sessions. Each skill's own README has the details.
 
 ## License
 
