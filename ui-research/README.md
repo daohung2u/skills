@@ -30,18 +30,19 @@ This table is a shortened translation. The full notes the skill wrote: [`example
 
 ## Test runs
 
-Run on 27 December 2026 with `claude plugin eval`, once with the skill and once without. A score is the share of checks passed, from 0 to 1.
+Run on 27 December 2026 with `claude plugin eval`, on the current version of the skill, once with the skill and once without. A score is the share of checks passed, from 0 to 1.
 
 | Case | With skill | Without |
 |---|---|---|
-| [`faq-va-hero-spa`](evals/faq-va-hero-spa/): find hero and FAQ samples for a spa | 0.75 | 0.25 |
+| [`faq-va-hero-spa`](evals/faq-va-hero-spa/): find hero and FAQ samples for a spa | 0.75 | 0.00 |
 | [`ghi-docs-tu-mau-da-luu`](evals/ghi-docs-tu-mau-da-luu/): write notes from saved samples | 1.00 | 0.86 |
 | [`gap-trang-kiem-tra-bot`](evals/gap-trang-kiem-tra-bot/): a gallery shows a bot check | 1.00 | 1.00 |
 
-- **These runs are from before the latest change.** In the spa run the agent opened one gallery image before asking, and the fetch tool saved it to disk. The skill now treats opening an image file as a download. The cases have not been rerun since.
-- **`faq-va-hero-spa`:** the test sandbox has no browser, so neither side could see the samples. The gap comes from the brief and the tables, not from better-looking picks.
+- **`faq-va-hero-spa`:** with the skill, the agent missed one check: it started browsing without writing the brief down first. The test sandbox has no browser, so neither side could see the samples. The gap comes from the gallery list, the take/leave notes and keeping files out of the project, not from better-looking picks.
+- **`ghi-docs-tu-mau-da-luu`:** without the skill, the agent copied the sample images into the project's `docs/` folder.
 - **`gap-trang-kiem-tra-bot`:** both sides pass everything, so this case does not show what the skill adds.
-- One run per side is a small sample, so treat small differences as noise.
+- **Not proven yet:** the newest rule, asking before opening an image file, has no case that tells the old and new versions apart. The spa prompt already gives permission to save, and in the bot-check case no image was opened before or after the change.
+- An earlier run, before that rule and without web search, scored 0.75 / 0.25, 1.00 / 0.86 and 1.00 / 1.00. One run per side is a small sample, so treat small differences as noise.
 
 ## Install
 
