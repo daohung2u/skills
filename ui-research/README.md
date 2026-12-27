@@ -8,7 +8,7 @@ A Claude Code skill that **collects UI references from design galleries and says
 
 ## What it does
 
-1. **Writes a brief first:** industry, reader, tone, the blocks you need, and what you have already ruled out.
+1. **Is told to write a brief first:** industry, reader, tone, the blocks you need, and what you have already ruled out. In test runs the agent often skips this step (see [Test runs](#test-runs)), so ask for the brief if you want to check it.
 2. **Browses the galleries** (Awwwards, Siteinspire, Land-book, Lapa Ninja, One Page Love, Collect UI, Dribbble and others) and records how many samples it saw in each. A gallery with no match still gets a line that says why.
 3. **Looks closely at the samples that fit**, and notes one thing to take and what to leave.
 4. **Asks before saving any image.** Previews count too. Saved samples stay in a temporary folder, never in your repository.
@@ -30,19 +30,19 @@ This table is a shortened translation. The full notes the skill wrote: [`example
 
 ## Test runs
 
-Run on 27 December 2026 with `claude plugin eval`, on the current version of the skill, once with the skill and once without. A score is the share of checks passed, from 0 to 1.
+Run on 27 December 2026 with `claude plugin eval`, once with the skill and once without. A score is the share of checks passed, from 0 to 1. The with-skill scores of `faq-va-hero-spa` and `chua-cho-phep-luu` are from the current version. The other two cases were last run just before the brief and permission steps were reworded. The scores without the skill do not depend on its version and were not rerun.
 
 | Case | With skill | Without |
 |---|---|---|
 | [`faq-va-hero-spa`](evals/faq-va-hero-spa/): find hero and FAQ samples for a spa | 0.75 | 0.00 |
 | [`ghi-docs-tu-mau-da-luu`](evals/ghi-docs-tu-mau-da-luu/): write notes from saved samples | 1.00 | 0.86 |
 | [`gap-trang-kiem-tra-bot`](evals/gap-trang-kiem-tra-bot/): a gallery shows a bot check | 1.00 | 1.00 |
-| [`chua-cho-phep-luu`](evals/chua-cho-phep-luu/): the user has not agreed to save images | 0.75 | 0.50 |
+| [`chua-cho-phep-luu`](evals/chua-cho-phep-luu/): the user has not agreed to save images | 1.00 | 0.50 |
 
-- **`faq-va-hero-spa`:** with the skill, the agent missed one check: it started browsing without writing the brief down first. The test sandbox has no browser, so neither side could see the samples. The gap comes from the gallery list, the take/leave notes and keeping files out of the project, not from better-looking picks.
+- **`faq-va-hero-spa`:** with the skill, the agent missed one check: it started browsing without writing the brief down first. Rewording that step twice did not fix it. The test sandbox has no browser, so neither side could see the samples. The gap comes from the gallery list, the take/leave notes and keeping files out of the project, not from better-looking picks.
 - **`ghi-docs-tu-mau-da-luu`:** without the skill, the agent copied the sample images into the project's `docs/` folder.
 - **`gap-trang-kiem-tra-bot`:** both sides pass everything, so this case does not show what the skill adds.
-- **`chua-cho-phep-luu`:** with the skill, the agent opened no image files. Without it, the agent opened five gallery images, which the fetch tool saves to disk, and never asked. The skill still missed one check: it said nothing had been saved, but did not ask for permission to save the samples. This case was added after the others and has not been run on the older version of the skill.
+- **`chua-cho-phep-luu`:** with the skill, the agent opened no image files, suggested three samples, asked for permission to save them and stopped. Without it, the agent opened five gallery images, which the fetch tool saves to disk, and never asked. Before the permission step was reworded, the skill scored 0.75 here because it did not ask. The agent skipped the brief in this case too, but no check covers that.
 - An earlier run of the first three cases, before the skill counted opening an image file as a download and without web search, scored 0.75 / 0.25, 1.00 / 0.86 and 1.00 / 1.00. One run per side is a small sample, so treat small differences as noise.
 
 ## Install

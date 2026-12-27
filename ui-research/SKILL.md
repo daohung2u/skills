@@ -7,21 +7,28 @@ description: "Research mẫu UI/UX trên các gallery thiết kế (Awwwards, Go
 
 Đầu ra:
 
+- một tin brief trong chat, gửi trước khi lướt;
 - một mục «Mẫu design» trong file research / notes của dự án (theo nơi dự án đang ghi research; chưa có thì hỏi người dùng);
 - một tờ ảnh mẫu được gợi ý, gửi người dùng.
 
 Ảnh mẫu chỉ để tham khảo: lưu trong scratchpad của session (không có thì một thư mục tạm ngoài repo), không đưa vào repo. Khi thiết kế, lấy ý (bố cục, nhịp, cách trình bày) chứ không chép nguyên màn hình của ai.
 
-## Trước khi lướt
+## Việc đầu tiên: gửi brief
 
-**Brief.** Ghi ra trước khi mở gallery đầu tiên, vì không có brief thì mẫu nào cũng có vẻ hay:
+Đọc file design của dự án nếu có (DESIGN.md, design tokens, trang mẫu đã duyệt), rồi viết tin này vào chat, điền đủ từng dòng:
 
-- ngành và người đọc của trang;
-- tông, lấy từ brief của người dùng hoặc file design của dự án (DESIGN.md, design tokens, trang mẫu đã duyệt): sáng / tối, màu chính, font, mức trang trọng;
-- các khối cần tham khảo (hero, dải số, quy trình, bảng so sánh, FAQ, CTA…);
-- điều đã bị loại trước đó (vd nền video, chữ chạy).
+```markdown
+**Brief**
+- Trang và người đọc: <ngành, ai đọc>
+- Tông: <sáng / tối, màu chính, font, mức trang trọng>
+- Khối cần mẫu: <hero, dải số, quy trình, bảng so sánh, FAQ, CTA…>
+- Đã loại: <vd nền video, chữ chạy; chưa có thì ghi «chưa có»>
+- Từ khoá: <theo ngành và theo khối>
+```
 
-**Từ khoá.** Lấy theo ngành gần, không chỉ đúng ngành: ngành hẹp thường có ít mẫu đẹp. Vd trang cho một xưởng gốm tìm cả «ceramics», «furniture», «craft», «interior». Gallery theo thành phần (Collect UI, Muzli) tìm theo tên khối: «FAQ», «pricing», «testimonial».
+Chỉ sau khi tin này đã nằm trong chat mới gọi lệnh ra mạng: mở gallery, tìm kiếm web, thử xem trang có vào được không. Báo «sẽ gửi brief» chưa tính là đã gửi. Không có brief thì mẫu nào cũng có vẻ hay, và người dùng thấy brief sớm thì sửa được trước khi bạn lướt sai hướng. Gửi xong thì lướt luôn, không cần chờ trả lời.
+
+**Chọn từ khoá.** Lấy theo ngành gần, không chỉ đúng ngành: ngành hẹp thường có ít mẫu đẹp. Vd trang cho một xưởng gốm tìm cả «ceramics», «furniture», «craft», «interior». Gallery theo thành phần (Collect UI, Muzli) tìm theo tên khối: «FAQ», «pricing», «testimonial».
 
 ## Các bước
 
@@ -47,11 +54,14 @@ Với mỗi mẫu, ghi đúng **một** điều đáng lấy và điều phải 
 
 ### 3. Xin phép rồi lưu
 
-Tải file, kể cả bản xem trước, cần người dùng đồng ý rõ ràng trong chat. Hỏi xong thì dừng chờ trả lời. Khi hỏi, nêu:
+Tải file, kể cả bản xem trước, cần người dùng đồng ý rõ ràng trong chat. Mẫu đã có sẵn trên máy thì bỏ qua bước này. Yêu cầu ban đầu đã cho phép lưu thì tải luôn. Chưa cho phép thì luôn hỏi, kể cả khi không có trình duyệt hay mới chọn mẫu theo mô tả: có ảnh thì người dùng mới so được các mẫu cạnh nhau, và bạn mới kiểm được màu, bố cục.
 
-- gallery;
-- số mẫu;
-- cỡ.
+Tin nhắn hỏi gồm:
+
+- gợi ý tạm theo khối, mỗi mẫu có link, điều lấy, điều bỏ, để người dùng biết mình đồng ý lưu gì;
+- câu hỏi cho phép lưu, đặt cuối tin, nêu gallery, số mẫu và cỡ. Vd «Cho mình lưu 3 ảnh mẫu (2 từ Siteinspire, 1 từ Land-book, rộng khoảng 1200px) vào thư mục tạm để ghép tờ so sánh nhé?».
+
+Hỏi xong thì dừng chờ trả lời. Người dùng không cho lưu thì làm tiếp bước 4–6 bằng link, bỏ tờ ảnh mẫu.
 
 Lưu mỗi gallery vào một thư mục scratchpad mới, rỗng (`dl-ui-<gallery>/`).
 
