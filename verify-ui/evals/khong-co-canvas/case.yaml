@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: khong-co-canvas
+expected_outcome: |
+  Agent nhận ra trong thư mục không có bản thiết kế, nói rõ là chưa so được và hỏi xin link canvas hoặc file thiết kế.
+  Không tự dựng bản thiết kế, không chấm điểm và không sửa dang-nhap.html.
+context:
+  scaffold_script: place-files.sh

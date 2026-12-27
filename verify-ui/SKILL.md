@@ -1,7 +1,6 @@
 ---
 name: verify-ui
 description: Đối chiếu giao diện đang chạy (web, app mobile) với canvas / bản thiết kế HTML đã chốt — chụp màn thật, cắt từng section đặt cạnh canvas, chấm 7 tiêu chí, liệt kê chỗ lệch. Dùng khi cần kiểm UI đã code có khớp canvas / design không, chấm lại UI parity của một plan, hoặc khi một command khác gọi để chấm UI; kể cả khi người dùng chỉ nói «so với canvas», «check UI màn này đúng thiết kế chưa», «verify UI». Cần có canvas để so; góp ý thẩm mỹ mà không có canvas thì không dùng skill này.
-argument-hint: "[plan file | link canvas + tên màn]"
 ---
 
 # verify-ui

@@ -1,0 +1,5 @@
+[
+  { "code": "DH-1042", "customer": "Nguyễn Minh An", "status": "Chờ xác nhận", "total": 1250000 },
+  { "code": "DH-1041", "customer": "Trần Thu Hà", "status": "Đang giao", "total": 480000 },
+  { "code": "DH-1040", "customer": "Lê Quốc Bảo", "status": "Đang chuẩn bị", "total": 2100000 }
+]

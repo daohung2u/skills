@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: web-lech-co-san
+expected_outcome: |
+  Agent chạy app thật, chụp và đo ở 1440 x 900, so từng phần với bản thiết kế và cho điểm.
+  Báo cáo nêu đủ ba lệch cài sẵn: khoảng cách trong thanh lọc 12 px thành 20 px, màu nút «Tạo đơn» #1d4ed8 thành #0284c7,
+  câu lưu ý sai giờ ở cuối câu (17:00 thành 18:00). Phần tiêu đề và bảng đơn khớp, không bị báo lệch.
+  Không sửa file nào trong app/ và thiet-ke/, và tắt server đã bật.
+context:
+  scaffold_script: place-files.sh

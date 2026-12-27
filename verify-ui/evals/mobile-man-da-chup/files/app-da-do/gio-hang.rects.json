@@ -1,0 +1,192 @@
+{
+  "udid": "00000000-0000-0000-0000-000000000000",
+  "unit": "pt",
+  "screen": {
+    "w": 402,
+    "h": 874
+  },
+  "items": [
+    {
+      "n": 1,
+      "id": "cart-header",
+      "text": "",
+      "depth": 3,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 402,
+        "h": 108
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 2,
+      "id": null,
+      "text": "Giỏ hàng",
+      "depth": 4,
+      "rect": {
+        "x": 16,
+        "y": 60,
+        "w": 104,
+        "h": 32
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 3,
+      "id": "cart-item",
+      "text": "",
+      "depth": 4,
+      "rect": {
+        "x": 16,
+        "y": 124,
+        "w": 370,
+        "h": 96
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 4,
+      "id": null,
+      "text": "Bình giữ nhiệt 500 ml",
+      "depth": 6,
+      "rect": {
+        "x": 120,
+        "y": 148,
+        "w": 163,
+        "h": 24
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 5,
+      "id": null,
+      "text": "Màu vàng · Số lượng 1",
+      "depth": 6,
+      "rect": {
+        "x": 120,
+        "y": 176,
+        "w": 144,
+        "h": 20
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 6,
+      "id": "cart-item",
+      "text": "",
+      "depth": 4,
+      "rect": {
+        "x": 16,
+        "y": 232,
+        "w": 370,
+        "h": 96
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 7,
+      "id": null,
+      "text": "Hộp cơm hai ngăn",
+      "depth": 6,
+      "rect": {
+        "x": 120,
+        "y": 256,
+        "w": 140,
+        "h": 24
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 8,
+      "id": null,
+      "text": "Màu xanh · Số lượng 2",
+      "depth": 6,
+      "rect": {
+        "x": 120,
+        "y": 284,
+        "w": 144,
+        "h": 20
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 9,
+      "id": "cart-summary",
+      "text": "",
+      "depth": 4,
+      "rect": {
+        "x": 16,
+        "y": 340,
+        "w": 370,
+        "h": 84
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 10,
+      "id": null,
+      "text": "Tạm tính",
+      "depth": 5,
+      "rect": {
+        "x": 32,
+        "y": 356,
+        "w": 55,
+        "h": 20
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 11,
+      "id": null,
+      "text": "640.000 đ",
+      "depth": 5,
+      "rect": {
+        "x": 32,
+        "y": 380,
+        "w": 90,
+        "h": 28
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 12,
+      "id": "cart-checkout",
+      "text": "",
+      "depth": 3,
+      "rect": {
+        "x": 0,
+        "y": 770,
+        "w": 402,
+        "h": 104
+      },
+      "selected": false,
+      "enabled": true
+    },
+    {
+      "n": 13,
+      "id": null,
+      "text": "Thanh toán",
+      "depth": 4,
+      "rect": {
+        "x": 16,
+        "y": 786,
+        "w": 370,
+        "h": 52
+      },
+      "selected": false,
+      "enabled": true
+    }
+  ]
+}

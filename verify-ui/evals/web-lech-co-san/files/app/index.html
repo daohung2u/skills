@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đơn hàng</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <h1>Đơn hàng</h1>
+    <p id="order-count"></p>
+  </header>
+  <section class="toolbar" aria-label="Bộ lọc">
+    <input class="field" placeholder="Tìm theo mã đơn hoặc tên khách">
+    <button class="button">Trạng thái</button>
+    <button class="button">Ngày đặt</button>
+    <button class="button button-primary">Tạo đơn</button>
+  </section>
+  <section class="notice" aria-label="Lưu ý">
+    <p>Đơn đã xác nhận sẽ được chuyển cho kho ngay trong ngày. Muốn đổi địa chỉ hoặc số lượng, vui lòng báo lại trước 18:00.</p>
+  </section>
+  <section class="orders" aria-label="Danh sách đơn">
+    <div class="row head"><span>Mã đơn</span><span>Khách hàng</span><span>Trạng thái</span><span>Tổng tiền</span></div>
+    <div id="order-rows"></div>
+  </section>
+</div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

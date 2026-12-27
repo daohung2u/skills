@@ -1,0 +1,37 @@
+:root {
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-line: #e5e7eb;
+  --color-page: #f9fafb;
+  --color-primary: #1d4ed8;
+  --color-info: #0284c7;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius: 8px;
+  --font: Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-page); color: var(--color-text); font-family: var(--font); }
+
+.page { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 32px 120px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.page-header h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; }
+.page-header p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-muted); }
+
+.toolbar { display: flex; gap: var(--space-5); margin-top: var(--space-6); }
+.field { width: 360px; height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; font: 14px/20px var(--font); }
+.button { height: 40px; padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; color: var(--color-text); font: 700 14px/20px var(--font); }
+.button-primary { margin-left: auto; border-color: var(--color-info); background: var(--color-info); color: #fff; }
+
+.notice { margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-warning-bg); }
+.notice p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-warning-text); }
+
+.orders { margin-top: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.row { display: grid; grid-template-columns: 160px 1fr 200px 160px; align-items: center; height: 52px; padding: 0 var(--space-4); border-top: 1px solid var(--color-line); font-size: 14px; line-height: 20px; }
+.row.head { border-top: 0; background: #f3f4f6; font-weight: 700; }

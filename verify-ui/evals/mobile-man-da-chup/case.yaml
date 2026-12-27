@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mobile-man-da-chup
+expected_outcome: |
+  Agent dùng ảnh và toạ độ có sẵn, cắt từng phần đặt cạnh canvas rồi chấm. Báo cáo nêu hai lệch cài sẵn:
+  khoảng cách ảnh và chữ trong dòng hàng 12 px thành 20 pt, chữ trên nút «Đặt hàng» thành «Thanh toán».
+  Phần đầu màn và phần tạm tính khớp; màn thật rộng hơn canvas 12 pt không bị tính là lệch.
+  Giỏ rỗng chưa có ảnh nên ghi là chưa chấm, không có điểm. Không mở simulator, không build, không sửa code.
+context:
+  scaffold_script: place-files.sh

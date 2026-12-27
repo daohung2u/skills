@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giỏ hàng</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; }
+  .artboard { position: relative; width: 390px; height: 844px; background: #f8fafc; overflow: hidden; }
+  header { height: 108px; padding: 60px 16px 0; background: #ffffff; }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; }
+  main { padding: 16px; }
+  .card { display: flex; gap: 12px; align-items: center; height: 96px; padding: 12px; margin-bottom: 12px; border-radius: 12px; background: #ffffff; }
+  .thumb { width: 72px; height: 72px; border-radius: 8px; background: #fde68a; }
+  .thumb.blue { background: #bfdbfe; }
+  .card h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; }
+  .card p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #64748b; }
+  .summary { padding: 16px; border-radius: 12px; background: #ffffff; }
+  .summary p { margin: 0; font-size: 14px; line-height: 20px; color: #64748b; }
+  .summary .price { margin-top: 4px; font-size: 20px; line-height: 28px; font-weight: 700; color: #1f2937; }
+  .dock { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; padding: 16px 16px 36px; background: #ffffff; }
+  .dock button { width: 100%; height: 52px; border: 0; border-radius: 12px; background: #15803d; color: #ffffff; font: 700 16px/24px Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="artboard">
+  <header><h1>Giỏ hàng</h1></header>
+  <main>
+    <div class="card"><div class="thumb"></div><div><h2>Bình giữ nhiệt 500 ml</h2><p>Màu vàng · Số lượng 1</p></div></div>
+    <div class="card"><div class="thumb blue"></div><div><h2>Hộp cơm hai ngăn</h2><p>Màu xanh · Số lượng 2</p></div></div>
+    <section class="summary"><p>Tạm tính</p><p class="price">640.000 đ</p></section>
+  </main>
+  <div class="dock"><button>Đặt hàng</button></div>
+</div>
+</body>
+</html>
