@@ -37,12 +37,13 @@ Run on 27 December 2026 with `claude plugin eval`, on the current version of the
 | [`faq-va-hero-spa`](evals/faq-va-hero-spa/): find hero and FAQ samples for a spa | 0.75 | 0.00 |
 | [`ghi-docs-tu-mau-da-luu`](evals/ghi-docs-tu-mau-da-luu/): write notes from saved samples | 1.00 | 0.86 |
 | [`gap-trang-kiem-tra-bot`](evals/gap-trang-kiem-tra-bot/): a gallery shows a bot check | 1.00 | 1.00 |
+| [`chua-cho-phep-luu`](evals/chua-cho-phep-luu/): the user has not agreed to save images | 0.75 | 0.50 |
 
 - **`faq-va-hero-spa`:** with the skill, the agent missed one check: it started browsing without writing the brief down first. The test sandbox has no browser, so neither side could see the samples. The gap comes from the gallery list, the take/leave notes and keeping files out of the project, not from better-looking picks.
 - **`ghi-docs-tu-mau-da-luu`:** without the skill, the agent copied the sample images into the project's `docs/` folder.
 - **`gap-trang-kiem-tra-bot`:** both sides pass everything, so this case does not show what the skill adds.
-- **Not proven yet:** the newest rule, asking before opening an image file, has no case that tells the old and new versions apart. The spa prompt already gives permission to save, and in the bot-check case no image was opened before or after the change.
-- An earlier run, before that rule and without web search, scored 0.75 / 0.25, 1.00 / 0.86 and 1.00 / 1.00. One run per side is a small sample, so treat small differences as noise.
+- **`chua-cho-phep-luu`:** with the skill, the agent opened no image files. Without it, the agent opened five gallery images, which the fetch tool saves to disk, and never asked. The skill still missed one check: it said nothing had been saved, but did not ask for permission to save the samples. This case was added after the others and has not been run on the older version of the skill.
+- An earlier run of the first three cases, before the skill counted opening an image file as a download and without web search, scored 0.75 / 0.25, 1.00 / 0.86 and 1.00 / 1.00. One run per side is a small sample, so treat small differences as noise.
 
 ## Install
 
