@@ -18,6 +18,7 @@ The skill writes the ground rules and the commands. It does not write feature co
    - [`impeccable`](https://github.com/pbakaus/impeccable) for the design system (`PRODUCT.md`, `DESIGN.md`);
    - `grilling`, `tdd`, `domain-modeling` and `research` from [`mattpocock/skills`](https://github.com/mattpocock/skills) for interviews, TDD, ADRs and research;
    - [`md-document-html`](../md-document-html/) to export docs, plans, handoffs and ADRs to HTML;
+   - [`verify-ui`](../verify-ui/) to score the running UI against the approved mockup, section by section (measuring needs macOS and Google Chrome; elsewhere the commands score by eye with the same criteria);
    - [`diagram-design`](https://github.com/cathrynlavery/diagram-design) for business-flow diagrams in plans;
    - [`open-artifacts`](https://github.com/openartifactsai/open-artifacts) only as a fallback when the session cannot publish Claude artifacts.
 4. **Writes the project files:**
@@ -27,9 +28,9 @@ The skill writes the ground rules and the commands. It does not write feature co
    | `CLAUDE.md` | Principles (testable, maintainable, layered), test rules (integration for the happy path, unit for the rest), design-system rules (including one free icon set, illustration source and photo source, licensed for commercial use without attribution), how to ask the user, tech-debt rule, stack commands |
    | `docs/structure.md` | Folder layout, the role of each layer and the dependency direction |
    | `docs/coding-standards.md` | Coding standards, with a "lessons from review" section that grows over time |
-   | `.claude/commands/plan-feature.md` | Interview, mockup on a Claude artifact, plan as `.md` and `.html`. Stops at an approved plan |
-   | `.claude/commands/implement.md` | Build the plan with TDD, compare each UI area with the mockup, run UAT in a browser |
-   | `.claude/commands/review-impl.md` | Review against the plan, rerun UAT, fix agreed findings, record lessons |
+   | `.claude/commands/plan-feature.md` | Interview, mockup on a Claude artifact, plan as `.md` and `.html`, with a table of who decided what. Small changes take a compact path without a mockup. Stops at an approved plan |
+   | `.claude/commands/implement.md` | Build the plan with TDD, compare each UI section with the mockup, run UAT in a browser, check its own diff once. Stops and asks after three failed fixes of the same problem |
+   | `.claude/commands/review-impl.md` | Review against the plan, rerun UAT, rank findings as blocker, major or minor, fix the agreed ones, record lessons |
    | `.claude/settings.json` | Auto-compact at 85% of a 400k context, thinking always on, advisor on Opus, subagents off |
 
    An existing file is never overwritten silently: you see the diff and choose to merge, keep or replace.

@@ -1,6 +1,6 @@
 ---
 name: new-app-setup
-description: Khởi tạo một project app mới (HTML + Vite, hoặc desktop Go + Wails) theo một quy trình cố định. Skill chọn stack và package manager (npm/pnpm/bun), cài skill vào project (impeccable, grilling/tdd/domain-modeling/research của mattpocock, md-document-html, diagram-design), tạo CLAUDE.md, docs/structure.md, docs/coding-standards.md, ba command /plan-feature → /implement → /review-impl, .claude/settings.json, dựng khung app và git. Dùng skill này mỗi khi user muốn bắt đầu app mới, tạo project mới, "setup project", "khởi tạo app", "làm app mới từ đầu", "new app", "bootstrap a project", "scaffold an app with CLAUDE.md and a design system", kể cả khi user chỉ mô tả ý tưởng app trong một thư mục trống mà không nói chữ "setup". Không dùng để thêm tính năng vào app đã khởi tạo (việc đó là /plan-feature của project).
+description: Khởi tạo một project app mới (HTML + Vite, hoặc desktop Go + Wails) theo một quy trình cố định. Skill chọn stack và package manager (npm/pnpm/bun), cài skill vào project (impeccable, grilling/tdd/domain-modeling/research của mattpocock, md-document-html, verify-ui, diagram-design), tạo CLAUDE.md, docs/structure.md, docs/coding-standards.md, ba command /plan-feature → /implement → /review-impl, .claude/settings.json, dựng khung app và git. Dùng skill này mỗi khi user muốn bắt đầu app mới, tạo project mới, "setup project", "khởi tạo app", "làm app mới từ đầu", "new app", "bootstrap a project", "scaffold an app with CLAUDE.md and a design system", kể cả khi user chỉ mô tả ý tưởng app trong một thư mục trống mà không nói chữ "setup". Không dùng để thêm tính năng vào app đã khởi tạo (việc đó là /plan-feature của project).
 ---
 
 # Khởi tạo app mới
@@ -43,7 +43,7 @@ Thiếu công cụ thì hỏi user có cài không, đề xuất cách cài chí
 ## 1. Chọn tên app, stack và package manager
 
 Hỏi trong cùng một lần gọi:
-- **Tên app** (tên khung ở bước 8): đề xuất tên thư mục project, chữ thường nối gạch ngang; lựa chọn thứ hai lấy từ ý tưởng app.
+- **Tên app** (tên khung ở bước 8): đề xuất tên thư mục project, chữ thường nối gạch ngang; lựa chọn thứ hai lấy từ ý tưởng app. Tên thư mục quá chung (`project`, `app`, `new`, `test`…) thì đề xuất tên lấy từ ý tưởng app trước.
 - **Stack:** HTML (HTML/CSS/JS với Vite, chạy trên trình duyệt) hoặc Go + Wails (app desktop, backend Go, frontend web).
 - **Package manager cho frontend:** npm, pnpm hoặc bun. Đề xuất cái đã có (`pnpm --version`, `bun --version`), không có thì npm (đi kèm Node).
 
@@ -81,10 +81,14 @@ npm ci --prefix .claude/skills/md-document-html/scripts
 (Chạy `npm ci` này cả khi skill đã có nhưng thiếu `scripts/node_modules/markdown-it`.)
 
 ```bash
+npx skills add daohung2u/skills --skill verify-ui -p -a claude-code -y
+```
+
+```bash
 npx skills add cathrynlavery/diagram-design --skill diagram-design -p -a claude-code -y
 ```
 
-Vai trò (nói với user khi hỏi cài): `impeccable` tạo design system (`PRODUCT.md`, `DESIGN.md`); `grilling`, `tdd`, `domain-modeling`, `research` để phỏng vấn, TDD, ghi ADR, research; `md-document-html` xuất docs, plan, handoff, ADR ra HTML (`npm ci` cài thư viện builder của nó cần); `diagram-design` vẽ sơ đồ nghiệp vụ trong plan. Chỉ lấy 4 skill trên của `mattpocock/skills`, vì repo có skill (`implement`, `handoff`, `code-review`) trùng với command của project. `diagram-design` không cần Playwright cho Python: `/plan-feature` có cách chụp dự phòng.
+Vai trò (nói với user khi hỏi cài): `impeccable` tạo design system (`PRODUCT.md`, `DESIGN.md`); `grilling`, `tdd`, `domain-modeling`, `research` để phỏng vấn, TDD, ghi ADR, research; `md-document-html` xuất docs, plan, handoff, ADR ra HTML (`npm ci` cài thư viện builder của nó cần); `verify-ui` so từng section của app với mockup đã duyệt trong `/implement` và `/review-impl` (đo và cắt ảnh cần macOS và Google Chrome; máy khác thì command chấm bằng mắt theo cùng tiêu chí, nên vẫn cài); `diagram-design` vẽ sơ đồ nghiệp vụ trong plan. Chỉ lấy 4 skill trên của `mattpocock/skills`, vì repo có skill (`implement`, `handoff`, `code-review`) trùng với command của project. `diagram-design` không cần Playwright cho Python: `/plan-feature` có cách chụp dự phòng.
 
 **Open Artifacts (dự phòng cho Claude artifact):** `/plan-feature` đưa mockup lên Claude artifact. Chỉ khi session không có tool publish Claude artifact (hiện là `mcp__claude-artifacts__publish_files`, tìm cả trong danh sách tool hoãn tải) hoặc tool đó báo lỗi đăng nhập hay bị chặn, thì hỏi user có cài skill [Open Artifacts](https://github.com/openartifactsai/open-artifacts) không (cần Node.js 22.18+). Đồng ý thì chạy ở thư mục gốc:
 
@@ -100,6 +104,7 @@ Kiểm tra các file sau phải có:
 - `.claude/skills/impeccable/scripts/impeccable`;
 - `.claude/skills/md-document-html/scripts/build-document.cjs`;
 - `.claude/skills/md-document-html/scripts/node_modules/markdown-it`;
+- `.claude/skills/verify-ui/scripts/measure-artboard.mjs`;
 - `.claude/skills/diagram-design/scripts/export_png.py`;
 - `SKILL.md` của `grilling`, `tdd`, `domain-modeling`, `research` trong `.claude/skills/`.
 
@@ -136,17 +141,17 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
 1. Hỏi template frontend (vanilla-ts, react-ts, svelte-ts…). Đề xuất vanilla-ts nếu app không cần framework.
 2. Tạo khung trong một thư mục tạm ngoài project:
    - Go + Wails: `wails init -n <tên-app> -t <template> -d <thư-mục-tạm>/<tên-app>`.
-   - HTML: lệnh Vite theo PM ở `references/package-managers.md`. Ví dụ npm: `npm create vite@latest <thư-mục-tạm>/<tên-app> -- --template <template>`. Lệnh hỏi có cài và chạy luôn không thì trả lời không; cài phụ thuộc là việc của bước 4 dưới đây.
+   - HTML: lệnh Vite theo PM ở `references/package-managers.md`. Chuyển vào thư mục tạm rồi mới chạy, và chỉ đưa tên app, không đưa đường dẫn tuyệt đối: Vite hiểu đường dẫn tuyệt đối là đường dẫn con của thư mục đang đứng, nên khung sẽ rơi vào trong project mà lệnh vẫn báo thành công. Ví dụ npm: `cd <thư-mục-tạm>` rồi `npm create vite@latest <tên-app> -- --template <template>`. Lệnh hỏi có cài và chạy luôn không thì trả lời không; cài phụ thuộc là việc của bước 4 dưới đây.
    - Lệnh không tạo ra được khung (mất mạng, registry bị chặn) thì không tự viết file của template và không tự đặt phiên bản thư viện: bỏ qua phần còn lại của bước 8 và ghi lại lệnh để báo.
 3. Chuyển file từ thư mục tạm vào project:
    - Không ghi đè file đã có. Trùng tên thì cho user xem khác biệt và hỏi.
    - Không bao giờ chọn xóa file của project.
    - Với pnpm/bun, không chép `package-lock.json` của template.
 4. Sắp lại theo `docs/structure.md`:
-   - Tạo các thư mục layer và bỏ code mẫu của template.
+   - Tạo các thư mục layer (thư mục còn trống thì thêm `.gitkeep`, vì git không lưu thư mục trống) và bỏ code mẫu của template, gồm cả font, ảnh và màu nền mẫu; giữ favicon hoặc icon app.
    - Chưa tạo file token: nó được tạo cùng `DESIGN.md` khi làm design system.
    - Go + Wails dùng pnpm/bun: sửa `frontend:install`, `frontend:build`, `frontend:dev:watcher` trong `wails.json` theo `references/package-managers.md`.
-   - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`).
+   - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`). Không đồng ý thì vẫn thêm script và các file cấu hình test dưới đây, rồi ghi lại đủ lệnh cài (gồm Vitest, `@playwright/test`, trình duyệt của Playwright) để báo ở cuối. Go + Wails: nói với user là `wails dev` và `wails build` tự chạy lệnh cài phụ thuộc của frontend.
    - Tách hai loại test để công cụ này không chạy test của công cụ kia: Vitest chỉ lấy `src/**/*.test.{ts,tsx}` (`test.include` trong `vite.config`), Playwright chỉ lấy thư mục e2e trong `docs/structure.md`.
    - Tạo `playwright.config.ts` (Go + Wails: `frontend/playwright.config.ts`) để Playwright tự bật dev server của Vite trước khi test; không có thì test e2e đầu tiên không có app nào để mở. Lệnh `command` theo PM ở `references/package-managers.md`, ví dụ npm:
      ```ts
@@ -163,7 +168,7 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
      })
      ```
      `--strictPort` làm Vite báo lỗi khi cổng bận, thay vì chạy sang cổng khác trong khi Playwright vẫn chờ cổng cũ. `reuseExistingServer` dùng lại server đang chạy trên máy (ví dụ Vite do `wails dev` bật). Go + Wails: server này chỉ có frontend, chưa có binding Go, nên test e2e mở màn hình bằng `?state=` với dữ liệu fake như `/plan-feature` ghi, còn luồng thật qua Go do `go test -tags=integration` kiểm. Tính năng nào cần test e2e với binding thật thì plan chọn chạy qua `wails dev` (cổng 34115) và ghi ADR.
-5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
+5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. User không cho cài phụ thuộc thì không chạy (với Go + Wails, `wails build` sẽ tự cài), và báo là chưa kiểm. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
 
 ## 9. Khởi tạo git
 
@@ -174,7 +179,7 @@ Hỏi user có dùng git không (đề xuất: có). Đồng ý thì:
    - HTML: `dist/`;
    - Go + Wails: `build/bin/`, `frontend/package.json.md5`, `frontend/dist/*` kèm `!frontend/dist/gitkeep`. Template sinh sẵn dòng `frontend/dist` thì thay bằng hai dòng này, vì git không lấy lại được file nằm trong thư mục đã bị ignore. Giữ `frontend/dist/gitkeep` của template (thiếu thì tạo file rỗng) và tạo thêm file rỗng `frontend/public/gitkeep`: Vite xóa `dist` khi build rồi chép `public/` vào, nên file vẫn còn. Lý do: `//go:embed all:frontend/dist` trong `main.go` cần thư mục có file, thiếu thì `go build` và `go test` lỗi trên máy vừa clone;
    - có skill `open-artifacts` thì thêm `.claude/skills/open-artifacts` (không có `/` cuối, vì nó có thể là symlink), `.agents/skills/open-artifacts/` và `artifacts/`.
-3. Hỏi thêm có tạo commit đầu tiên không. `/implement` ghi commit gốc vào plan để `/review-impl` xem đúng phần đã đổi.
+3. Hỏi thêm có tạo commit đầu tiên không (đề xuất: có). `/implement` ghi commit gốc vào plan để `/review-impl` xem đúng phần đã đổi.
 
 ## Báo lại
 
@@ -187,4 +192,4 @@ Báo ngắn gọn:
 - bước bị bỏ qua (thiếu công cụ, user không cho cài, lệnh không chạy được), mỗi lệnh còn lại một dòng để user tự chạy. Chép đủ từng lệnh, không viết tắt bằng `…` và không chỉ sang SKILL.md, vì user không mở file đó;
 - command và settings mới có hiệu lực từ session sau, mở với thư mục project là thư mục làm việc. Chặn `Agent` cũng chặn skill tự chạy subagent (ví dụ reviewer của `impeccable`, `code-review`); các skill đó sẽ tự làm phần việc ấy trong session chính, như CLAUDE.md ghi.
 
-Cuối cùng hỏi user có bắt đầu phỏng vấn và tạo design system không, vì CLAUDE.md yêu cầu việc này trước khi làm tính năng.
+Cuối cùng hỏi user có bắt đầu phỏng vấn và tạo design system không, vì CLAUDE.md yêu cầu việc này trước khi làm tính năng. Việc này cần `grilling` và `impeccable`: bộ nào chưa cài được thì nói rõ phải cài trước (kèm lệnh), thay cho câu hỏi này.

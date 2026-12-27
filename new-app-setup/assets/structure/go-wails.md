@@ -2,6 +2,7 @@
 ```
 .
 ├── main.go                  # entry point: wiring, khởi tạo Wails
+├── wails.json               # config Wails, gồm lệnh cài và build frontend
 ├── app.go                   # binding layer: method public cho frontend gọi, mỏng
 ├── internal/
 │   ├── domain/              # model + logic thuần (vd tính %, sắp xếp)
@@ -15,6 +16,9 @@
 │   ├── strings/             # chữ hiển thị cho user, tách khỏi component
 │   ├── assets/              # illustration và ảnh đã tải (đã nén); nguồn và license ở docs/credits.md
 │   └── lib/                 # helper thuần
+├── frontend/public/         # file chép nguyên khi build: favicon, gitkeep
+├── frontend/vite.config.ts  # Vite và Vitest
+├── frontend/playwright.config.ts # test e2e, tự bật dev server
 ├── frontend/tests/e2e/      # Playwright cho happy path UI (cùng package với @playwright/test)
 ├── .claude/commands/        # /plan-feature, /implement, /review-impl
 ├── .claude/settings.json    # config Claude Code của project
@@ -31,9 +35,10 @@
     ├── credits.md           # mỗi illustration, ảnh đã tải: link gốc, tác giả, license, link license, ngày tải
     ├── plans/               # mỗi tính năng một plan: YYYY-MM-DD-<tên>.md + bản .html, có Trạng thái ở đầu, mục Review ở cuối; sơ đồ ở <tên>-diagrams/, ảnh UAT ở <tên>-uat/
     ├── design/artifacts.md  # slug/url, link artifact (Claude hoặc Open Artifacts) và file nguồn của từng mockup, các lỗi polish đã sửa
-    ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact) và bản đồ vùng <màn-hình>.regions/
+    ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact)
     └── research/
 ```
-- Unit test Go đặt cạnh file (`*_test.go`). Integration test dùng build tag `integration` (`*_integration_test.go`).
+- Unit test Go đặt cạnh file (`*_test.go`). Integration test dùng build tag `integration` (`*_integration_test.go`) và chạy với implement thật.
+- Playwright chạy trên dev server của Vite, không có binding Go, nên dùng fake qua `?state=`; đây là ngoại lệ của quy tắc "integration test chạy với implement thật" ở trên.
 - Unit test frontend đặt cạnh file (`*.test.ts`, hoặc `*.test.tsx` với component React).
 

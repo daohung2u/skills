@@ -37,11 +37,13 @@ Vì vậy máy luôn cần Node.js và npm, kể cả khi app dùng bun.
 
 | Việc | npm | pnpm | bun |
 |---|---|---|---|
-| Khung HTML (Vite) | `npm create vite@latest <dir> -- --template <t>` | `pnpm create vite <dir> --template <t>` | `bun create vite <dir> --template <t>` |
+| Khung HTML (Vite) | `npm create vite@latest <tên-app> -- --template <t>` | `pnpm create vite <tên-app> --template <t>` | `bun create vite <tên-app> --template <t>` |
 | Cài phụ thuộc | `npm install` | `pnpm install` | `bun install` |
 | Thêm dev dependency | `npm install -D <pkg>` | `pnpm add -D <pkg>` | `bun add -d <pkg>` |
 | Lockfile cần commit | `package-lock.json` | `pnpm-lock.yaml` | `bun.lock` |
 | `webServer.command` trong `playwright.config.ts` | `npm run dev -- --port <p> --strictPort` | `pnpm run dev --port <p> --strictPort` | `bun run dev --port <p> --strictPort` |
+
+Lệnh tạo khung chạy khi đang đứng trong thư mục tạm, với `<tên-app>` là tên tương đối (lý do ở bước 8).
 
 Go + Wails: Wails gọi npm qua các key trong `wails.json`. Chọn pnpm hoặc bun thì sửa ba key này (giữ các key khác):
 

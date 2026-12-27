@@ -13,7 +13,10 @@
 │   └── ui/
 │       ├── pages/           # màn hình
 │       └── components/      # UI tái sử dụng, theo DESIGN.md
+├── public/                  # file chép nguyên khi build: favicon
 ├── tests/e2e/               # Playwright cho happy path
+├── vite.config.ts           # Vite và Vitest
+├── playwright.config.ts     # test e2e, tự bật dev server
 ├── .claude/commands/        # /plan-feature, /implement, /review-impl
 ├── .claude/settings.json    # config Claude Code của project
 ├── .claude/skills/          # skill của project (có thể là symlink tới .agents/skills/); skills-lock.json ở gốc để cài lại
@@ -29,7 +32,7 @@
     ├── credits.md           # mỗi illustration, ảnh đã tải: link gốc, tác giả, license, link license, ngày tải
     ├── plans/               # mỗi tính năng một plan: YYYY-MM-DD-<tên>.md + bản .html, có Trạng thái ở đầu, mục Review ở cuối; sơ đồ ở <tên>-diagrams/, ảnh UAT ở <tên>-uat/
     ├── design/artifacts.md  # slug/url, link artifact (Claude hoặc Open Artifacts) và file nguồn của từng mockup, các lỗi polish đã sửa
-    ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact) và bản đồ vùng <màn-hình>.regions/
+    ├── design/mockups/      # file nguồn HTML của mockup (publish thành artifact)
     └── research/
 ```
 - Unit test (Vitest) đặt cạnh file (`*.test.ts`, hoặc `*.test.tsx` với component React).
