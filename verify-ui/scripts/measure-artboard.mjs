@@ -5,26 +5,12 @@
 // Chỉ cần Google Chrome (headless), không cần cài thêm gì.
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { artboardName, parseArtboardArgs } from './lib.mjs';
 
 const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-
-function parseArgs(argv) {
-  const positional = [];
-  const options = { width: 390, height: 844, scale: 2 };
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg.startsWith('--')) {
-      options[arg.slice(2)] = Number(argv[i + 1]);
-      i += 1;
-    } else {
-      positional.push(arg);
-    }
-  }
-  return { positional, options };
-}
 
 // Chạy trong trang: tìm khung artboard, đo các khối người dùng nhận ra được, ghi JSON (base64) vào <pre>.
 const MEASURE_SCRIPT = `
@@ -85,7 +71,7 @@ const MEASURE_SCRIPT = `
         tag: el.tagName.toLowerCase(),
         role: el.getAttribute('role'),
         label: el.getAttribute('aria-label'),
-        text: text.slice(0, 80),
+        text: text,
         rect: {
           x: Math.round((r.left - fr.left) * 10) / 10,
           y: Math.round((r.top - fr.top) * 10) / 10,
@@ -110,7 +96,7 @@ const MEASURE_SCRIPT = `
 </script>`;
 
 function main() {
-  const { positional, options } = parseArgs(process.argv.slice(2));
+  const { positional, options } = parseArtboardArgs(process.argv.slice(2));
   const [input, outDirArg] = positional;
   if (!input || !outDirArg) {
     console.error('Dùng: measure-artboard.mjs <artboard.dc.html> <thư-mục-ra> [--width 390] [--height 844] [--scale 2]');
@@ -123,7 +109,7 @@ function main() {
   const inputPath = resolve(input);
   const outDir = resolve(outDirArg);
   mkdirSync(outDir, { recursive: true });
-  const name = basename(inputPath).replace(/\.dc\.html$|\.html$/, '');
+  const name = artboardName(inputPath);
 
   // Bản đo đặt cạnh file gốc để giữ đường dẫn tương đối (support.js, ảnh) nếu có.
   const html = readFileSync(inputPath, 'utf8');

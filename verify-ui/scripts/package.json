@@ -1,0 +1,13 @@
+{
+  "name": "verify-ui-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Tests of the verify-ui skill's scripts. The scripts have no npm dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:unit": "node --test test/*.unit.test.mjs"
+  }
+}

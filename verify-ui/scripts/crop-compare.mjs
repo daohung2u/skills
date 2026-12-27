@@ -13,51 +13,23 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { appWidth, escapeHtml, findItem, padRect, parseCompareArgs, parseRect } from './lib.mjs';
 
 const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-
-function parseArgs(argv) {
-  const options = {};
-  for (let i = 0; i < argv.length; i += 2) {
-    if (!argv[i].startsWith('--')) throw new Error(`Tham số lạ: ${argv[i]}`);
-    options[argv[i].slice(2)] = argv[i + 1];
-  }
-  return options;
-}
-
-function parseRect(value, name) {
-  const parts = String(value ?? '').split(',').map(Number);
-  if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n)) || parts[2] <= 0 || parts[3] <= 0) {
-    throw new Error(`${name} phải có dạng x,y,w,h (w, h dương)`);
-  }
-  const [x, y, w, h] = parts;
-  return { x, y, w, h };
-}
 
 function rectsFileOf(png) {
   return png.replace(/\.png$/, '.rects.json');
 }
 
-// Tìm phần tử: "id:<testID>" khớp đúng id; còn lại khớp chữ / nhãn / path / role (không phân biệt hoa thường).
-// Nhiều kết quả thì lấy kết quả đầu (theo thứ tự trên cây), hoặc thứ n với "...#n".
+function readRects(file) {
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+}
+
 function findRect(rectsFile, query, name) {
-  if (!existsSync(rectsFile)) throw new Error(`${name}: không có ${rectsFile} (chạy script đo trước)`);
-  const { items } = JSON.parse(readFileSync(rectsFile, 'utf8'));
-  const m = /^(.*)#(\d+)$/.exec(String(query));
-  const q = m ? m[1] : String(query);
-  const index = m ? Number(m[2]) - 1 : 0;
-  const needle = q.toLowerCase();
-  const matches = items.filter((it) => {
-    // id ở rects.json canvas là số thứ tự, ở app là testID (chuỗi): so dạng chuỗi.
-    if (needle.startsWith('id:')) return String(it.id) === q.slice(3);
-    const fields = [it.text, it.label, it.path, it.role];
-    if (typeof it.id === 'string') fields.push(it.id);
-    return fields.some((v) => v && String(v).toLowerCase().includes(needle));
-  });
-  // Ưu tiên khớp chữ đúng hẳn, rồi mới tới khớp một phần.
-  matches.sort((a, b) => Number((b.text ?? '').toLowerCase() === needle) - Number((a.text ?? '').toLowerCase() === needle));
-  const hit = matches[index];
+  const rects = readRects(rectsFile);
+  if (!rects) throw new Error(`${name}: không có ${rectsFile} (chạy script đo trước)`);
+  const hit = findItem(rects.items, query);
   if (!hit) throw new Error(`${name}: không tìm thấy «${query}» trong ${rectsFile}`);
   return hit.rect;
 }
@@ -70,19 +42,8 @@ function imageSize(file) {
   };
 }
 
-function padRect(rect, pad) {
-  return { x: rect.x - pad, y: rect.y - pad, w: rect.w + pad * 2, h: rect.h + pad * 2 };
-}
-
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-}
-
 function main() {
-  const o = parseArgs(process.argv.slice(2));
-  for (const key of ['ref', 'app', 'out']) if (!o[key]) throw new Error(`Thiếu --${key}`);
-  if (!o['ref-rect'] && !o['ref-find']) throw new Error('Thiếu --ref-rect hoặc --ref-find');
-  if (!o['app-rect'] && !o['app-find']) throw new Error('Thiếu --app-rect hoặc --app-find');
+  const o = parseCompareArgs(process.argv.slice(2));
   if (!existsSync(CHROME)) throw new Error(`Không thấy Chrome ở ${CHROME}. Đặt CHROME_PATH.`);
 
   const refPath = resolve(o.ref);
@@ -97,13 +58,8 @@ function main() {
   const appRect = padRect(o['app-rect'] ? parseRect(o['app-rect'], '--app-rect') : findRect(appRects, o['app-find'], 'app'), pad);
 
   // px ảnh trên mỗi đơn vị logic: canvas lấy theo bề rộng khung artboard, app theo bề rộng màn (pt).
-  const refFrameWidth = existsSync(refRects) ? JSON.parse(readFileSync(refRects, 'utf8')).frame?.w : null;
-  const appScreenWidth = o['app-width-pt']
-    ? Number(o['app-width-pt'])
-    : existsSync(appRects)
-      ? JSON.parse(readFileSync(appRects, 'utf8')).screen?.w
-      : null;
-  if (!appScreenWidth) throw new Error('Không biết bề rộng màn app: thêm --app-width-pt hoặc chạy measure-app.mjs');
+  const refFrameWidth = readRects(refRects)?.frame?.w;
+  const appScreenWidth = appWidth(o, readRects(appRects));
   const refPxPerUnit = o['ref-scale'] ? Number(o['ref-scale']) : imageSize(refPath).width / (refFrameWidth ?? 390);
   const appPxPerUnit = imageSize(appPath).width / appScreenWidth;
 
