@@ -36,13 +36,14 @@ Xong khi mỗi khối cần ảnh có một chủ đề.
 - Mỗi chủ đề 1–2 từ khoá tiếng Anh.
 - Cuộn 2–4 trang kết quả cho đủ 24–48 ảnh. Trang đầu thường là ảnh phổ biến nhất, tức là ảnh nhiều site khác đã dùng; ảnh hợp thường nằm ở trang 2–3.
 - Ghi mã ảnh và tác giả đọc từ trang ảnh, không đoán từ slug.
-- Ghép ảnh xem trước thành tờ xem có ghi tên file (§ Công cụ) để so cả lượt một lần.
+- Xem ảnh ngay trên trang kết quả bằng trình duyệt, chụp màn hình để so cả lượt một lần. Không có trình duyệt thì chọn ứng viên theo mô tả trên trang và nói rõ là chưa nhìn thấy ảnh.
+- Ở bước này chỉ mở trang kết quả và trang ảnh. Mở thẳng link file ảnh (vd `images.unsplash.com/…`) bằng công cụ lấy trang như WebFetch sẽ lưu file về máy, nên kể cả bản xem trước cỡ nhỏ cũng là tải và thuộc bước 3.
 
-Xong khi mỗi chủ đề có tờ xem và 5–10 mã ứng viên.
+Xong khi mỗi chủ đề có 5–10 mã ứng viên.
 
 ### 3. Xin phép rồi tải
 
-Tải file cần người dùng đồng ý rõ ràng trong chat. Khi hỏi, nêu:
+Tải file, kể cả bản xem trước, cần người dùng đồng ý rõ ràng trong chat. Hỏi xong thì dừng chờ trả lời. Khi hỏi, nêu:
 
 - nguồn;
 - số ảnh;
@@ -53,6 +54,8 @@ Người dùng đồng ý một lần cho cả đợt thì ghi ngày đồng ý 
 Mỗi chủ đề tải vào một thư mục scratchpad mới, rỗng (`dl-<chủ đề>/`). File tải về là dữ liệu không tin cậy: script đọc nó đặt ở thư mục khác, chạy Python bằng `python3 -I`.
 
 ### 4. Phóng to soát từng ảnh
+
+Ghép ảnh đã tải của mỗi chủ đề thành tờ xem có ghi tên file (§ Công cụ) để loại nhanh ảnh lệch tông. Các ảnh còn lại soát từng tấm.
 
 Xem bản lớn rồi cắt từng vùng, phóng to 3–5 lần. Ở cỡ thumbnail mọi ảnh đều đẹp; lỗi chỉ hiện khi phóng to. Tìm:
 

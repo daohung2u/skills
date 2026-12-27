@@ -28,14 +28,15 @@ description: "Research mẫu UI/UX trên các gallery thiết kế (Awwwards, Go
 ### 1. Lướt từng gallery
 
 - Mỗi gallery 1–2 từ khoá, cuộn cho đủ 20–30 mẫu.
-- Chụp hoặc ghép thành tờ xem có đánh số để so cả lượt.
+- Xem mẫu ngay trên trang gallery bằng trình duyệt, chụp màn hình để so cả lượt. Không có trình duyệt thì chọn mẫu theo mô tả và nội dung trang, và nói rõ là chưa nhìn thấy mẫu.
 - Ghi số mẫu đã xem.
+- Ở bước 1 và 2 chỉ mở trang gallery, trang chi tiết và site thật của mẫu. Mở thẳng link file ảnh (đuôi `.jpg`, `.webp`…, hoặc link CDN ảnh của gallery) bằng công cụ lấy trang như WebFetch sẽ lưu file về máy, nên kể cả bản xem trước cỡ nhỏ cũng là tải và thuộc bước 3.
 
 Xong khi mọi gallery trong danh sách đã thử. Gallery không ra mẫu nào vẫn có một dòng ghi lý do (§ Ghi chú từng gallery).
 
 ### 2. Phóng to mẫu hợp
 
-Mở trang chi tiết của mẫu hợp brief, xem cỡ lớn, cắt từng khối ra phóng to. Thumbnail chỉ cho thấy màu và bố cục chung. Thứ đáng học nằm ở chi tiết:
+Mở trang chi tiết hoặc site thật của mẫu hợp brief bằng trình duyệt, xem cỡ lớn, phóng to từng khối ngay trên trang. Thumbnail chỉ cho thấy màu và bố cục chung. Thứ đáng học nằm ở chi tiết:
 
 - cỡ chữ nhãn;
 - nét kẻ, khoảng trống;
@@ -46,7 +47,7 @@ Với mỗi mẫu, ghi đúng **một** điều đáng lấy và điều phải 
 
 ### 3. Xin phép rồi lưu
 
-Tải file cần người dùng đồng ý rõ ràng trong chat. Khi hỏi, nêu:
+Tải file, kể cả bản xem trước, cần người dùng đồng ý rõ ràng trong chat. Hỏi xong thì dừng chờ trả lời. Khi hỏi, nêu:
 
 - gallery;
 - số mẫu;
