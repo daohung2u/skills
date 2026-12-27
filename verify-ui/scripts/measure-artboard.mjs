@@ -2,19 +2,19 @@
 // Đo một artboard canvas (.dc.html) cho UI parity: chụp ảnh và ghi toạ độ + style của từng khối.
 // Dùng: node <skill>/scripts/measure-artboard.mjs <artboard.dc.html> <thư-mục-ra> [--width 390] [--height 844] [--scale 2]
 // Ra: <tên>.png (ảnh, tỉ lệ --scale) và <tên>.rects.json (toạ độ theo px CSS, gốc là khung artboard).
+// Trang được dựng trong khung nhìn đúng --width × --height, và ảnh chụp từ chính trang đã đo.
 // Chỉ cần Google Chrome (headless), không cần cài thêm gì.
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { openChrome } from './chrome.mjs';
 import { artboardName, parseArtboardArgs } from './lib.mjs';
 
 const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-// Chạy trong trang: tìm khung artboard, đo các khối người dùng nhận ra được, ghi JSON (base64) vào <pre>.
+// Chạy trong trang: tìm khung artboard, đo các khối người dùng nhận ra được, trả về JSON.
 const MEASURE_SCRIPT = `
-<script>
 (function () {
   var SELECTORS = [
     'header', 'main', 'main > *', 'section', 'section > *', 'h1', 'h2', 'h3', 'p',
@@ -50,52 +50,40 @@ const MEASURE_SCRIPT = `
     }
     return parts.join(' > ');
   }
-  function run() {
-    var frame = findFrame();
-    var fr = frame.getBoundingClientRect();
-    var seen = new Set();
-    var items = [];
-    frame.querySelectorAll(SELECTORS.join(',')).forEach(function (el) {
-      if (seen.has(el)) return;
-      seen.add(el);
-      var r = el.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) return;
-      var cs = getComputedStyle(el);
-      if (cs.visibility === 'hidden' || cs.display === 'none') return;
-      var style = {};
-      STYLE_KEYS.forEach(function (k) { style[k] = cs[k]; });
-      var text = (el.innerText || el.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim();
-      items.push({
-        id: items.length + 1,
-        path: pathOf(el, frame),
-        tag: el.tagName.toLowerCase(),
-        role: el.getAttribute('role'),
-        label: el.getAttribute('aria-label'),
-        text: text,
-        rect: {
-          x: Math.round((r.left - fr.left) * 10) / 10,
-          y: Math.round((r.top - fr.top) * 10) / 10,
-          w: Math.round(r.width * 10) / 10,
-          h: Math.round(r.height * 10) / 10
-        },
-        style: style
-      });
+  var frame = findFrame();
+  var fr = frame.getBoundingClientRect();
+  var seen = new Set();
+  var items = [];
+  frame.querySelectorAll(SELECTORS.join(',')).forEach(function (el) {
+    if (seen.has(el)) return;
+    seen.add(el);
+    var r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return;
+    var cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') return;
+    var style = {};
+    STYLE_KEYS.forEach(function (k) { style[k] = cs[k]; });
+    var text = (el.innerText || el.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim();
+    items.push({
+      id: items.length + 1,
+      path: pathOf(el, frame),
+      tag: el.tagName.toLowerCase(),
+      role: el.getAttribute('role'),
+      label: el.getAttribute('aria-label'),
+      text: text,
+      rect: {
+        x: Math.round((r.left - fr.left) * 10) / 10,
+        y: Math.round((r.top - fr.top) * 10) / 10,
+        w: Math.round(r.width * 10) / 10,
+        h: Math.round(r.height * 10) / 10
+      },
+      style: style
     });
-    var out = { frame: { w: fr.width, h: fr.height }, items: items };
-    var pre = document.createElement('pre');
-    pre.id = '__ui_parity_rects';
-    pre.style.display = 'none';
-    pre.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(out))));
-    document.body.appendChild(pre);
-  }
-  var done = false;
-  function once() { if (!done) { done = true; run(); } }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(once);
-  setTimeout(once, 2500);
-})();
-</script>`;
+  });
+  return { frame: { w: fr.width, h: fr.height }, items: items };
+})()`;
 
-function main() {
+async function main() {
   const { positional, options } = parseArtboardArgs(process.argv.slice(2));
   const [input, outDirArg] = positional;
   if (!input || !outDirArg) {
@@ -111,41 +99,23 @@ function main() {
   mkdirSync(outDir, { recursive: true });
   const name = artboardName(inputPath);
 
-  // Bản đo đặt cạnh file gốc để giữ đường dẫn tương đối (support.js, ảnh) nếu có.
-  const html = readFileSync(inputPath, 'utf8');
-  const measurePath = join(dirname(inputPath), `${name}.__measure.html`);
-  writeFileSync(measurePath, html.replace(/<\/body>/i, `${MEASURE_SCRIPT}</body>`));
-
+  const browser = await openChrome(CHROME);
   try {
-    const url = pathToFileURL(measurePath).href;
-    const dom = execFileSync(
-      CHROME,
-      ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000',
-        `--window-size=${options.width},${options.height}`, '--dump-dom', url],
-      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
-    );
-    const match = dom.match(/<pre id="__ui_parity_rects"[^>]*>([A-Za-z0-9+/=]+)<\/pre>/);
-    if (!match) throw new Error('Không đọc được toạ độ (trang chưa chạy xong script đo).');
-    const json = JSON.parse(Buffer.from(match[1], 'base64').toString('utf8'));
+    const page = await browser.openPage(pathToFileURL(inputPath).href, options);
+    const json = await page.evaluate(MEASURE_SCRIPT);
     json.source = inputPath;
     json.scale = options.scale;
     writeFileSync(join(outDir, `${name}.rects.json`), JSON.stringify(json, null, 2));
 
     const shot = join(outDir, `${name}.png`);
-    execFileSync(
-      CHROME,
-      ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000',
-        `--window-size=${options.width},${options.height}`,
-        `--force-device-scale-factor=${options.scale}`, `--screenshot=${shot}`,
-        pathToFileURL(inputPath).href],
-      { stdio: 'ignore' },
-    );
+    writeFileSync(shot, await page.screenshot());
     console.log(`${name}: ${json.items.length} khối → ${join(outDir, `${name}.rects.json`)}, ảnh ${shot}`);
   } finally {
-    // Không để lại bản đo cạnh artboard gốc.
-    try { copyFileSync(measurePath, join(outDir, `${name}.__measure.html`)); } catch {}
-    rmSync(measurePath, { force: true });
+    await browser.close();
   }
 }
 
-main();
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});

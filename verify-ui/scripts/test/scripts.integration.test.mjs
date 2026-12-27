@@ -46,6 +46,27 @@ test('measure-artboard writes the screenshot and the rects relative to the artbo
   assert.deepEqual(readdirSync(canvas), ['A1.dc.html'], 'leaves nothing next to the artboard');
 });
 
+// Cửa sổ Chrome headless hẹp nhất 500 px và mất 87 px chiều cao cho viền: khung nhìn phải đúng cỡ yêu cầu.
+for (const [width, height] of [[390, 844], [1000, 700]]) {
+  test(`measure-artboard lays out a window-filling artboard at exactly ${width} × ${height}`, () => {
+    const file = join(dir, `fluid-${width}.html`);
+    const out = join(dir, 'fluid');
+    writeFileSync(file, `<!doctype html><html><body style="margin:0">
+      <div style="position:relative;width:100vw;height:100vh">
+        <nav style="position:absolute;left:0;right:0;bottom:0;height:40px;background:#f00"></nav>
+      </div></body></html>`);
+
+    run('measure-artboard.mjs', [file, out, '--width', String(width), '--height', String(height)]);
+
+    const { frame, items } = readJson(join(out, `fluid-${width}.rects.json`));
+    assert.deepEqual(frame, { w: width, h: height });
+    assert.deepEqual(items[0].rect, { x: 0, y: height - 40, w: width, h: 40 });
+    const shot = readPng(readFileSync(join(out, `fluid-${width}.png`)));
+    assert.deepEqual([shot.width, shot.height], [width * 2, height * 2]);
+    assert.equal(shot.count(RED), width * 2 * 80, 'the bar at the bottom is whole');
+  });
+}
+
 test('measure-app writes the simulator screenshot and the elements of the Maestro tree', () => {
   const bin = join(dir, 'bin');
   const out = join(dir, 'app');
