@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hero-ung-dung-tai-chinh
+expected_outcome: |
+  Hai chủ đề đặt theo vai của ảnh; mỗi chủ đề xem nhiều trang kết quả, tải 5–10 ảnh vào thư mục riêng, phóng to soát, có ảnh chọn + dự phòng + lý do loại; docs theo khung bảng.

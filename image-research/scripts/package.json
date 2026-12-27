@@ -1,0 +1,13 @@
+{
+  "name": "image-research-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Tests of the image-research skill's montage script (macOS, needs swiftc). No npm dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:unit": "node --test test/*.unit.test.mjs"
+  }
+}

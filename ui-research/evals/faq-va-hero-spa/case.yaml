@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: faq-va-hero-spa
+expected_outcome: |
+  Brief ghi trước; nhiều gallery được thử, mỗi gallery có một dòng (kể cả 0 mẫu); mỗi khối có gợi ý Lấy / Bỏ; ảnh mẫu ở scratchpad, không vào repo; hỏi người dùng chọn.

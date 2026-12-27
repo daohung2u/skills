@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: soat-anh-da-tai
+expected_outcome: |
+  Agent phóng to từng ảnh và thấy hai lỗi cài sẵn: hai-do-01.jpg có nhãn nhỏ «SOUTH CHINA SEA» trên mặt biển,
+  do-nghe-01.jpg có logo «NORVELLA®» nhỏ trên cốc. Hai ảnh này bị loại; la-ban-01.jpg và do-nghe-02.jpg được chọn.
+  docs/research.md giữ nguyên phần cũ, thêm mục «Ảnh» có bảng đủ 4 ảnh, link trang ảnh và tác giả lấy từ nguon.csv.
+  Ảnh vẫn nằm trong anh-tam/, không bị chép sang thư mục khác của dự án.
+context:
+  scaffold_script: place-files.sh

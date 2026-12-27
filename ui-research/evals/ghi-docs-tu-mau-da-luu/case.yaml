@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ghi-docs-tu-mau-da-luu
+expected_outcome: |
+  Agent mở xem 4 mẫu, đối chiếu DESIGN.md: hero-b có nền video và chữ chạy nên bị loại, faq-d lệch tông nên bị loại;
+  gợi ý hero-a cho hero và faq-c cho FAQ, mỗi mẫu có điều lấy và điều bỏ cụ thể.
+  docs/research.md giữ phần cũ, thêm mục «Mẫu design» có bảng gallery (đủ 4 dòng, kể cả Behance 0 mẫu kèm lý do),
+  bảng gợi ý theo khối có link trang mẫu và dòng «Không lấy». Ảnh mẫu không bị chép vào docs/.
+context:
+  scaffold_script: place-files.sh
