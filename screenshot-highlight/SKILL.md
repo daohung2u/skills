@@ -1,13 +1,13 @@
 ---
-name: chup-highlight
+name: screenshot-highlight
 description: Chụp ảnh giao diện rồi làm nổi chỗ cần xem — khung vàng bo góc quanh nút, menu, danh sách; số thứ tự trong vòng tròn vàng; tô vàng chữ; che số điện thoại, email; chụp toàn màn hoặc chụp cận. Làm được với trang web, file HTML / mockup và ảnh chụp có sẵn. Dùng mỗi khi cần ảnh minh hoạ cho tài liệu, email, hướng dẫn sử dụng, slide hay báo lỗi, khi người dùng nói «chụp màn này», «highlight», «khoanh nút», «đánh số các bước trên hình», «chụp cận cái menu», «annotate screenshot», «đưa hình vào cho dễ hiểu», kể cả khi họ chỉ gửi một ảnh và bảo «làm nổi chỗ này». Không dùng để vẽ sơ đồ, tạo ảnh AI hay so giao diện với thiết kế.
 ---
 
-# chup-highlight
+# screenshot-highlight
 
 Một file JSON khai báo chỗ cần khoanh, một lệnh ra ảnh PNG nét 2x. Khung được vẽ theo toạ độ thật của phần tử, nên khi giao diện đổi chỉ cần chạy lại.
 
-![Mẫu](images/02-chup-can.png)
+![Mẫu](images/02-close-up.png)
 
 `<skill>` là thư mục chứa file này. Cần Node 20+ và Google Chrome (đường dẫn khác thì đặt `CHROME_PATH`). Lần đầu: `npm ci --prefix <skill>/scripts`.
 
@@ -35,7 +35,7 @@ Một file JSON khai báo chỗ cần khoanh, một lệnh ra ảnh PNG nét 2x.
 }
 ```
 
-Đủ các trường và cách sửa lỗi: [references/cau-hinh.md](references/cau-hinh.md). Mẫu chạy được: [examples/mau.json](examples/mau.json).
+Đủ các trường và cách sửa lỗi: [references/cau-hinh.md](references/cau-hinh.md). Mẫu chạy được: [examples/sample.json](examples/sample.json).
 
 ## Để hình dễ hiểu
 
