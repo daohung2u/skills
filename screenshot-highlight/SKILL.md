@@ -1,6 +1,7 @@
 ---
 name: screenshot-highlight
 description: Chụp ảnh giao diện rồi làm nổi chỗ cần xem — khung vàng bo góc quanh nút, menu, danh sách; số thứ tự trong vòng tròn vàng; tô vàng chữ; che số điện thoại, email; chụp toàn màn hoặc chụp cận. Làm được với trang web, file HTML / mockup và ảnh chụp có sẵn. Dùng mỗi khi cần ảnh minh hoạ cho tài liệu, email, hướng dẫn sử dụng, slide hay báo lỗi, khi người dùng nói «chụp màn này», «highlight», «khoanh nút», «đánh số các bước trên hình», «chụp cận cái menu», «annotate screenshot», «đưa hình vào cho dễ hiểu», kể cả khi họ chỉ gửi một ảnh và bảo «làm nổi chỗ này». Không dùng để vẽ sơ đồ, tạo ảnh AI hay so giao diện với thiết kế.
+compatibility: Node 20+ và Google Chrome. Tìm chữ trong ảnh có sẵn cần macOS và Xcode Command Line Tools.
 ---
 
 # screenshot-highlight

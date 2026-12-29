@@ -23,6 +23,26 @@ export function validate(cfg) {
   if (cfg.image && typeof cfg.crop === 'string' && !['full', 'marks'].includes(cfg.crop)) die('ảnh có sẵn: "crop" là "full", "marks" hoặc [x, y, rộng, cao]')
 }
 
+// Mọi chỗ có chữ `text` trong các đoạn chữ của trang. Một đoạn có thể chứa chữ đó nhiều lần: đếm hết, kẻo che sót.
+// Có đoạn trùng nguyên câu thì bỏ các đoạn chỉ chứa chữ đó.
+export function findText(texts, text) {
+  const out = []
+  texts.forEach((data, node) => {
+    const exact = data.replace(/\s+/g, ' ').trim() === text
+    for (let i = data.indexOf(text); i >= 0; i = data.indexOf(text, i + text.length)) out.push({ node, start: i, exact })
+  })
+  const hits = out.some((o) => o.exact) ? out.filter((o) => o.exact) : out
+  return hits.map(({ node, start }) => ({ node, start }))
+}
+
+// Thứ tự (từ 0) của chỗ được chọn. Nhiều chỗ khớp mà không có nth thì báo, không đoán.
+export function pickOne(count, nth, name, where = 'đang hiện trên màn') {
+  if (!count) throw new Error(`không thấy ${name} ${where}`)
+  if (count > 1 && !nth) throw new Error(`${name} khớp ${count} chỗ, thêm "nth": 1…${count} hoặc chỉ rõ hơn`)
+  if (nth > count) throw new Error(`${name} không có chỗ thứ ${nth}`)
+  return (nth || 1) - 1
+}
+
 // Ảnh màn retina có 2 pixel cho mỗi điểm: chia ra để khung và số to đúng như ảnh chụp trực tiếp.
 export const imageScale = (pxWidth) => (pxWidth > 1600 ? 2 : 1)
 export const toPoints = (box, scale) => box.map((v) => v / scale)

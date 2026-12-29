@@ -17,6 +17,6 @@ Cần Node 20+ và Google Chrome. Tìm chữ trong ảnh có sẵn cần macOS v
 
 ```bash
 npm test --prefix scripts                    # tất cả
-npm run test:unit --prefix scripts           # tính toán, không cần Chrome
-npm run test:integration --prefix scripts    # chụp thật bằng Chrome, kiểm màu điểm ảnh
+npm run test:unit --prefix scripts           # trường hợp biên và lỗi, không cần Chrome
+npm run test:integration --prefix scripts    # happy path, chụp thật bằng Chrome
 ```

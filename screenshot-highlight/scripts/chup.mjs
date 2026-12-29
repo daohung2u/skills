@@ -5,47 +5,39 @@ import { dirname, resolve, extname, join, basename } from 'node:path'
 import { pathToFileURL, fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import puppeteer from 'puppeteer-core'
-import { validate, imageScale, toPoints, grow, placeBadges, cropAround, RING, BADGE } from './lib.mjs'
+import { validate, imageScale, toPoints, grow, findText, pickOne, placeBadges, cropAround, RING, BADGE } from './lib.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const die = (m) => { throw new Error(m) }
 
-// Chạy trong trang: tìm từng chỗ cần đánh dấu, trả về toạ độ.
-function measure({ marks, cropSel }) {
+// Chạy trong trang: gom chữ và phần tử đang hiện. Việc chọn chỗ nào do lib.mjs quyết, để kiểm được mà không cần Chrome.
+function probe(sels) {
   const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0
+  const nodes = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  while (w.nextNode()) {
+    const n = w.currentNode, e = n.parentElement
+    if (n.data.trim() && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) && seen(e)) nodes.push(n)
+  }
+  const found = sels.map((s) => (s ? [...document.querySelectorAll(s)].filter(seen) : []))
+  window.__chup = { nodes, found, els: [] }
+  return { texts: nodes.map((n) => n.data), counts: found.map((f) => f.length) }
+}
+
+// Chạy trong trang: đo toạ độ các chỗ đã chọn. at: thứ tự phần tử, hoặc { node, start } với chữ.
+function measure({ marks, cropAt }) {
+  const { nodes, found, els } = window.__chup
   const abs = (r) => ({ x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height })
-  const norm = (s) => s.replace(/\s+/g, ' ').trim()
-  const pick = (list, m, name) => {
-    if (!list.length) throw new Error(`không thấy ${name} đang hiện trên màn`)
-    if (list.length > 1 && !m.nth) throw new Error(`${name} khớp ${list.length} chỗ, thêm "nth": 1…${list.length} hoặc selector hẹp hơn`)
-    if (!list[(m.nth || 1) - 1]) throw new Error(`${name} không có chỗ thứ ${m.nth}`)
-    return list[(m.nth || 1) - 1]
-  }
-  const texts = (t) => {
-    const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
-    while (w.nextNode()) {
-      const n = w.currentNode, e = n.parentElement
-      if (!n.data.includes(t) || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || !seen(e)) continue
-      // Một đoạn có thể chứa chữ đó nhiều lần: đếm hết, kẻo che sót.
-      for (let i = n.data.indexOf(t); i >= 0; i = n.data.indexOf(t, i + t.length)) {
-        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + t.length)
-        out.push({ e, r, exact: norm(n.data) === t })
-      }
-    }
-    // Có chỗ trùng nguyên câu thì bỏ các chỗ chỉ chứa chữ đó.
-    return out.some((o) => o.exact) ? out.filter((o) => o.exact) : out
-  }
-  const els = window.__chupEls = []
   const items = marks.map((m, i) => {
     if (m.box) return { rects: [{ x: m.box[0], y: m.box[1], w: m.box[2], h: m.box[3] }], radius: m.radius ?? 8 }
     const inline = m.style === 'text' || m.style === 'mask'
     let el, range
-    if (m.sel) el = pick([...document.querySelectorAll(m.sel)].filter(seen), m, `«${m.sel}»`)
+    if (m.sel) el = found[i][m.at]
     else {
-      const t = pick(texts(m.text), m, `chữ «${m.text}»`)
-      range = t.r; el = t.e.closest('button,a,label,[role=button],[role=menuitem],[role=tab],[role=option]') || t.e
+      const n = nodes[m.at.node]
+      range = document.createRange(); range.setStart(n, m.at.start); range.setEnd(n, m.at.start + m.text.length)
+      el = n.parentElement.closest('button,a,label,[role=button],[role=menuitem],[role=tab],[role=option]') || n.parentElement
     }
     els[i] = el
     if (inline && !range) { range = document.createRange(); range.selectNodeContents(el) }
@@ -55,7 +47,7 @@ function measure({ marks, cropSel }) {
   })
   const d = document.documentElement
   return {
-    items, crop: cropSel && abs(pick([...document.querySelectorAll(cropSel)].filter(seen), {}, `vùng cắt «${cropSel}»`).getBoundingClientRect()),
+    items, crop: cropAt == null ? null : abs(found[marks.length][cropAt].getBoundingClientRect()),
     W: Math.max(d.scrollWidth, innerWidth), H: Math.max(d.scrollHeight, innerHeight),
   }
 }
@@ -63,7 +55,7 @@ function measure({ marks, cropSel }) {
 // Chạy trong trang: vẽ lớp phủ. Lớp nằm ngoài <body>, đưa lên top layer để nổi trên cả <dialog>.
 // Lớp màu nền dùng multiply nên chữ bên dưới vẫn rõ.
 function paint({ tints, tops, fills, fill }) {
-  for (const i of fills) window.__chupEls[i].style.setProperty('background', fill, 'important')
+  for (const i of fills) window.__chup.els[i].style.setProperty('background', fill, 'important')
   for (const [list, css] of [[tints, 'mix-blend-mode:multiply'], [tops, '']]) {
     const d = document.createElement('div'); d.popover = 'manual'
     d.style.cssText = `position:absolute;inset:0 auto auto 0;margin:0;padding:0;border:0;width:0;height:0;overflow:visible;background:none;pointer-events:none;${css}`
@@ -80,9 +72,7 @@ function paint({ tints, tops, fills, fill }) {
 function readText(file, m) {
   if (!m.text) return m
   const found = JSON.parse(execFileSync('swift', [join(HERE, 'ocr.swift'), file, m.text], { encoding: 'utf8' }))
-  if (!found.length) die(`không đọc thấy chữ «${m.text}» trong ảnh, dùng "box"`)
-  if (found.length > 1 && !m.nth) die(`chữ «${m.text}» có ${found.length} chỗ trong ảnh, thêm "nth": 1…${found.length}`)
-  const r = found[(m.nth || 1) - 1] || die(`chữ «${m.text}» không có chỗ thứ ${m.nth}`)
+  const r = found[pickOne(found.length, m.nth, `chữ «${m.text}»`, 'trong ảnh, thử "box"')]
   const { text, ...rest } = m
   return { gap: m.style ? 0 : 3, ...rest, box: [r.x, r.y, r.w, r.h] }
 }
@@ -129,7 +119,15 @@ export async function shoot(cfg, base = process.cwd()) {
     }
 
     const cropSel = typeof crop === 'string' && !['full', 'marks'].includes(crop) ? crop : null
-    const { items, crop: cropRect, ...page } = await p.evaluate(measure, { marks, cropSel })
+    const { texts, counts } = await p.evaluate(probe, [...marks.map((m) => m.sel ?? null), cropSel])
+    marks = marks.map((m, i) => {
+      if (m.sel) return { ...m, at: pickOne(counts[i], m.nth, `«${m.sel}»`) }
+      if (!m.text) return m
+      const hits = findText(texts, m.text)
+      return { ...m, at: hits[pickOne(hits.length, m.nth, `chữ «${m.text}»`)] }
+    })
+    const cropAt = cropSel ? pickOne(counts[marks.length], undefined, `vùng cắt «${cropSel}»`) : null
+    const { items, crop: cropRect, ...page } = await p.evaluate(measure, { marks, cropAt })
     const { W, H } = size ?? page
     const tints = [], tops = [], fills = [], rings = []
     items.forEach(({ rects, radius }, i) => {

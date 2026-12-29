@@ -45,7 +45,7 @@ Cần che một chữ xuất hiện nhiều nơi: khai mỗi chỗ một mark, `
 | khớp N chỗ | Thêm `nth` hoặc dùng selector hẹp hơn. Script không tự đoán |
 | không thấy … đang hiện | Phần tử còn ẩn: thêm `click` để mở, hoặc tăng `wait` |
 | CHÚ Ý: trang đã chuyển sang … | Thường là trang đăng nhập. Chụp bằng cách khác rồi dùng `image` |
-| không đọc thấy chữ … trong ảnh | Dùng `box` |
+| không thấy chữ … trong ảnh | Dùng `box` |
 | Browser was not found | Đặt `CHROME_PATH` tới Chrome hoặc Chromium |
 
 Chưa làm được: phần tử trong iframe và shadow DOM (chụp màn rồi dùng `image`).

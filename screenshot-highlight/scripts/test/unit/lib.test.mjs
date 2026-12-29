@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validate, imageScale, toPoints, grow, placeBadges, cropAround, BADGE } from '../../lib.mjs'
+import { validate, imageScale, toPoints, grow, findText, pickOne, placeBadges, cropAround, BADGE } from '../../lib.mjs'
 
 const ok = { url: 'a.html', out: 'o.png', marks: [{ sel: '#a' }] }
 test('HP: validate nhận cấu hình tối thiểu', () => assert.doesNotThrow(() => validate(ok)))
@@ -21,6 +21,20 @@ for (const [name, patch, re] of [
   ['crop sai', { crop: [0, 0, 5, 0] }, /"crop"/],
   ['crop selector trên ảnh có sẵn', { url: undefined, image: 'a.png', marks: [{ text: 'a' }], crop: '#a' }, /"crop"/],
 ]) test(`NG: validate, ${name}`, () => assert.throws(() => validate({ ...ok, ...patch }), re))
+
+test('HP: findText trả về đoạn và vị trí chữ', () => assert.deepEqual(findText(['Tên', 'SĐT: 0900 111'], '0900'), [{ node: 1, start: 5 }]))
+test('EC: findText đếm cả chữ lặp trong cùng một đoạn', () => assert.deepEqual(findText(['Lặp đây, Lặp kia'], 'Lặp').map((h) => h.start), [0, 9]))
+test('EC: findText ưu tiên đoạn trùng nguyên câu, bỏ qua khoảng trắng thừa', () => assert.deepEqual(findText(['Lưu hồ sơ', '\n Lưu '], 'Lưu'), [{ node: 1, start: 2 }]))
+test('EC: findText không thấy thì trả mảng rỗng', () => assert.deepEqual(findText(['a'], 'b'), []))
+
+test('HP: pickOne chọn chỗ duy nhất', () => assert.equal(pickOne(1, undefined, 'x'), 0))
+test('EC: pickOne theo nth, đếm từ 1 tới chỗ cuối', () => assert.deepEqual([1, 3].map((n) => pickOne(3, n, 'x')), [0, 2]))
+for (const [name, args, re] of [
+  ['không có chỗ nào', [0, undefined, 'x'], /không thấy x đang hiện/],
+  ['không có chữ trong ảnh', [0, undefined, 'x', 'trong ảnh'], /không thấy x trong ảnh/],
+  ['khớp nhiều chỗ mà thiếu nth', [2, undefined, 'x'], /khớp 2 chỗ/],
+  ['nth vượt số chỗ khớp', [2, 3, 'x'], /thứ 3/],
+]) test(`NG: pickOne, ${name}`, () => assert.throws(() => pickOne(...args), re))
 
 test('EC: imageScale đổi ở mốc 1600', () => assert.deepEqual([1600, 1601].map(imageScale), [1, 2]))
 test('HP: toPoints chia theo tỉ lệ', () => assert.deepEqual(toPoints([10, 20, 30, 40], 2), [5, 10, 15, 20]))
