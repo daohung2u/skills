@@ -1,0 +1,20 @@
+[
+  {
+    "url": "mau.html", "width": 760, "height": 400,
+    "click": ["#ba-cham"],
+    "marks": [
+      { "sel": "#tao", "no": 1 },
+      { "sel": "#ba-cham", "fill": true },
+      { "sel": "#menu", "no": 2 },
+      { "text": "chờ giao", "style": "text" },
+      { "sel": "#sdt", "style": "mask" }
+    ],
+    "crop": "full", "out": "../images/01-toan-man.png"
+  },
+  {
+    "url": "mau.html", "width": 760, "height": 400,
+    "click": ["#ba-cham"],
+    "marks": [{ "sel": "#ba-cham", "fill": true }, { "sel": "#menu", "no": 1 }],
+    "out": "../images/02-chup-can.png"
+  }
+]
