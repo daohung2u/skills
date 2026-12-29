@@ -92,6 +92,7 @@ The skill checks each of these and asks before installing anything.
 | `scripts/render_project_files.py` | Assembles the templates for a stack and package manager |
 | `scripts/test/` | Tests of that script |
 | `references/package-managers.md` | Commands for npm, pnpm and bun |
+| `references/go-wails.md` | Everything specific to the Go + Wails stack; read only when it is chosen |
 | `evals/` | Test cases for `claude plugin eval` |
 
 ## Tests
@@ -104,4 +105,4 @@ npm run test:unit --prefix scripts           # edge cases and errors
 npm run test:integration --prefix scripts    # happy path: every stack with every package manager
 ```
 
-They cover the script only. The workflow in `SKILL.md` is covered by the cases in `evals/`.
+Without Python 3 they fail, but the skill still works: it joins the files by hand. They cover the script only. The workflow in `SKILL.md` is covered by the cases in `evals/`.

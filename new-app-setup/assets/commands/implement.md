@@ -9,11 +9,17 @@ Plan cần làm: $ARGUMENTS. Nếu để trống thì lấy plan mới nhất tr
 
 Trước khi bắt đầu, đọc plan, các ADR mà plan link tới, file nguồn của mockup (`docs/design/mockups/`), `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, file token, `docs/structure.md`, `docs/coding-standards.md` và `docs/handoff.md` (file nào chưa có thì bỏ qua).
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ (chỉ hỏi bằng chữ khi session không có tool này).
 
 **Ghi quyết định bằng ADR:** quyết định quan trọng chốt trong lúc code thì ghi ADR ngay, theo mẫu trong `.claude/commands/plan-feature.md`.
 
-**Trình duyệt:** UAT dùng trình duyệt có sẵn của Claude (tool `mcp__Claude_Browser__*`). User muốn chạy trên Chrome thật của mình thì dùng Claude in Chrome (tool `mcp__claude-in-chrome__*`). Trình duyệt đang dùng không chạy được thì báo user và hỏi bằng `AskUserQuestion` trước khi chuyển sang cái còn lại, không tự đổi. HTML: mở app bằng lệnh Dev trong `CLAUDE.md` rồi vào địa chỉ localhost mà log của nó in ra (`npm run dev`, mặc định `http://localhost:5173`). Go + Wails dùng hai địa chỉ: UAT chạy `wails3 task run:server` rồi mở `http://localhost:8080`, ở đó frontend gọi được về Go qua binding (sửa code thì dừng và chạy lại lệnh này); so UI bằng `?state=` chạy dev server của Vite (`npm --prefix frontend run dev`) rồi mở `http://localhost:9245`, vì fake chỉ bật khi dev, còn cổng 8080 là bản đã build. Kịch bản cần cửa sổ, hộp thoại chọn file, menu hoặc tray của hệ điều hành không chạy được trên trình duyệt: kiểm trên cửa sổ `wails3 dev`, không tự thao tác được cửa sổ đó thì nhờ user làm và ghi kết quả user báo. Cách chụp để so UI nằm ở mục "So UI với mockup" cuối file này.
+**Trình duyệt:** UAT dùng trình duyệt có sẵn của Claude (tool `mcp__Claude_Browser__*`). User muốn chạy trên Chrome thật của mình thì dùng Claude in Chrome (tool `mcp__claude-in-chrome__*`). Trình duyệt đang dùng không chạy được thì báo user và hỏi bằng `AskUserQuestion` trước khi chuyển sang cái còn lại, không tự đổi. Cách mở app theo stack:
+- **HTML:** chạy lệnh Dev trong `CLAUDE.md` rồi vào địa chỉ localhost mà log của nó in ra (`npm run dev`, mặc định `http://localhost:5173`), cho cả UAT lẫn so UI.
+- **Go + Wails, UAT:** chạy `wails3 task run:server` rồi mở `http://localhost:8080`, ở đó frontend gọi được về Go qua binding. Đây là bản đã build, nên sửa code thì dừng và chạy lại lệnh này.
+- **Go + Wails, so UI bằng `?state=`:** chạy dev server của Vite (`npm --prefix frontend run dev`) rồi mở `http://localhost:9245`, vì fake chỉ bật khi dev. `wails3 dev` đang chạy thì cổng này đã có sẵn: dùng luôn, không bật thêm.
+- **Go + Wails, kịch bản cần cửa sổ, hộp thoại chọn file, menu hoặc tray của hệ điều hành:** không chạy được trên trình duyệt. Kiểm trên cửa sổ `wails3 dev`; không tự thao tác được cửa sổ đó thì nhờ user làm và ghi kết quả user báo.
+
+Cách chụp để so UI nằm ở mục "So UI với mockup" cuối file này.
 
 **Ai chốt:** như ghi trong `.claude/commands/plan-feature.md`. Agent tự chốt điểm kỹ thuật nảy sinh khi code, thêm dòng vào bảng quyết định của plan (ADR nếu quan trọng). Điều chạm tới nghiệp vụ, giao diện, dữ liệu hoặc phạm vi thì hỏi user.
 
@@ -59,7 +65,7 @@ Trước khi bắt đầu, đọc plan, các ADR mà plan link tới, file ngu�
 - Chỉ soát một lượt, không lặp lại. Review kỹ là việc của `/review-impl`.
 
 ## 5. Kết thúc
-- Dừng server dev do lần chạy này bật; server user đã bật từ trước thì để nguyên.
+- Dừng mọi server do lần chạy này bật (dev server, và `wails3 task run:server` với Go + Wails); server user đã bật từ trước thì để nguyên.
 - Mọi bước đã làm, và lỗi còn trong `## Lỗi chưa xong` (nếu có) đều được user chọn để lại sau, thì đổi đầu plan thành `Trạng thái: đã code`. Còn bước chưa làm thì giữ `đang dở` và ghi việc còn lại. Kiểm tra mọi quyết định quan trọng của tính năng đã có ADR. Cập nhật `docs/handoff.md`, rồi xuất plan (bản cuối), handoff và ADR mới của tính năng (kể cả ADR ghi ở `/plan-feature`) ra HTML bằng skill `md-document-html`. Xuất ADR thì xử lý front matter như `CLAUDE.md` ghi.
 - Kết thúc bằng gợi ý bước kế tiếp, ghi đúng đường dẫn plan:
   `Bước kế tiếp: /review-impl docs/plans/YYYY-MM-DD-<tên-tính-năng>.md` (plan còn `đang dở` thì gợi ý `/implement` với cùng đường dẫn)
@@ -69,7 +75,7 @@ Trước khi bắt đầu, đọc plan, các ADR mà plan link tới, file ngu�
 ## So UI với mockup
 Mục này dùng chung cho `/implement` và `/review-impl`, và là ghi chú dự án của skill `verify-ui`. Đọc `.claude/skills/verify-ui/SKILL.md` và `references/ui-parity.md` của nó trước lần so đầu (project không cài thì dùng bản của session). `<skill>` là thư mục đó, `<work>` là thư mục làm việc skill quy định. Cách tách section, 7 tiêu chí, thang điểm và bảng điểm theo skill; những điểm sau thì theo mục này:
 
-- **Cách chạy skill:** kiểu "có hỏi", với ba điểm khác: không hỏi trước khi sửa (`/implement` sửa luôn lệch "code sai", `/review-impl` bước 1 không sửa), ngoại lệ gom lại hỏi một lần, và chấm xong thì để server chạy tiếp cho UAT (Go + Wails: server này là Vite ở cổng 9245, còn UAT dùng `wails3 task run:server` ở cổng 8080, xem mục Trình duyệt).
+- **Cách chạy skill:** kiểu "có hỏi", với ba điểm khác: không hỏi trước khi sửa (`/implement` sửa luôn lệch "code sai", `/review-impl` bước 1 không sửa), ngoại lệ gom lại hỏi một lần, và chấm xong thì để server chạy tiếp cho UAT (Go + Wails: UAT dùng server khác, xem mục "Trình duyệt").
 - **Phạm vi:** mọi trạng thái, nền và cỡ cửa sổ ghi trong plan. Mỗi dòng bảng điểm là một section của một trạng thái ở một nền, ghi nền vào cột Trạng thái, ví dụ `lỗi · dark`. Section đạt từ 95 trở lên, với Copy và Trạng thái đều 100. Không kết luận từ ảnh cả màn hình.
 - **Dữ liệu:** mở app bằng `?state=<trạng-thái>&theme=<nền>` với dữ liệu mẫu như plan ghi. Đây là cách dựng trạng thái chính thức của project, thay cho quy tắc "không mock trong app" và lượt seed dữ liệu của skill. Các fake này chỉ bật khi dev; luồng thật do integration test và UAT kiểm.
 - **Mockup:** lấy từ file nguồn `docs/design/mockups/<màn-hình>.html`, không chụp trang artifact trên claude.ai vì trang đó cần đăng nhập. Script đo chỉ nhận đường dẫn file, không nhận `?state=`, nên với mỗi bộ trạng thái, nền và cỡ cửa sổ, chép mockup thành `<work>/canvas/<màn-hình>.<trạng-thái>-<nền>-<rộng>x<cao>.html` và chèn ngay sau thẻ `<head>`:

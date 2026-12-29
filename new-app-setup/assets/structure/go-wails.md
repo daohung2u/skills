@@ -42,6 +42,6 @@
     └── research/
 ```
 - Unit test Go đặt cạnh file (`*_test.go`). Integration test dùng build tag `integration` (`*_integration_test.go`) và chạy với implement thật.
-- Playwright chạy trên dev server của Vite, không có binding Go, nên dùng fake qua `?state=`; đây là ngoại lệ của quy tắc "integration test chạy với implement thật" ở trên.
+- Playwright chạy trên dev server của Vite, không có binding Go, nên dùng fake qua `?state=`; đây là ngoại lệ của quy tắc "integration test chạy với implement thật" ở trên. Tính năng nào cần test e2e với binding thật thì plan chọn chạy qua `wails3 task run:server` (cổng 8080) và ghi ADR.
 - Unit test frontend đặt cạnh file (`*.test.ts`, hoặc `*.test.tsx` với component React).
 

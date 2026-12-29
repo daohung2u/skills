@@ -9,7 +9,7 @@ Plan cần review: $ARGUMENTS. Nếu để trống thì lấy plan mới nhất 
 
 Plan còn `đã code` mà đã có mục `## Review YYYY-MM-DD` là lần review trước bị đứt: làm tiếp từ mục đó, chỉ hỏi finding chưa có lựa chọn của user và chỉ sửa finding user chọn sửa mà chưa ghi là đã sửa.
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ (chỉ hỏi bằng chữ khi session không có tool này).
 
 **Dùng chung với `/implement`:** đọc `.claude/commands/implement.md` trước khi bắt đầu, và làm theo các mục "Trình duyệt", "Giới hạn số lần sửa" và "So UI với mockup" trong đó.
 
@@ -54,7 +54,6 @@ User quyết có sửa hay không; cách sửa về kỹ thuật thì agent tự
 - Cách sửa nào làm đổi một quyết định thì ghi ADR mới (mẫu trong `.claude/commands/plan-feature.md`) và chuyển ADR cũ thành `superseded by`.
 - Chạy lại toàn bộ test và các kịch bản UAT liên quan bằng trình duyệt, báo kết quả thật.
 - Sửa chạm tới UI thì so lại với mockup các section đã sửa và section dùng chung file bị sửa, rồi cập nhật bảng điểm.
-- Xong thì dừng server dev do lần chạy này bật.
 
 ## 5. Ghi bài học vào coding standards
 - Với mỗi finding đã sửa, hoặc lỗi có thể lặp lại, thêm một quy tắc tổng quát vào mục "Bài học từ review" trong `docs/coding-standards.md`. Quy tắc phải áp dụng được cho code sau này, không chỉ mô tả lần sửa này.
@@ -62,6 +61,8 @@ User quyết có sửa hay không; cách sửa về kỹ thuật thì agent tự
 - Đổi đầu plan thành `Trạng thái: đã review`. Cập nhật `docs/handoff.md` và plan (mục Review), rồi xuất cả hai, cùng ADR mới, ra HTML bằng skill `md-document-html`. Xuất ADR thì xử lý front matter như `CLAUDE.md` ghi.
 
 ## 6. Commit và gợi ý bước kế tiếp
+Dừng mọi server do lần chạy này bật (dev server, và `wails3 task run:server` với Go + Wails), kể cả khi không có finding nào phải sửa; server user đã bật từ trước thì để nguyên.
+
 Project có git và còn thay đổi chưa commit thì hỏi user bằng `AskUserQuestion` có commit không (đề xuất: có). Không commit thì `Commit gốc` của tính năng sau sẽ gồm cả thay đổi của tính năng này.
 
 Kết thúc bằng một gợi ý, chọn theo kết quả review:

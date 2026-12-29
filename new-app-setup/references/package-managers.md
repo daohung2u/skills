@@ -2,12 +2,6 @@
 
 Template viết theo npm; script tự đổi theo bảng dưới. Đọc file này khi cài pnpm/bun, khi phải đổi lệnh bằng tay, và ở bước 8.
 
-## Mục lục
-- Bảng đổi lệnh của app
-- Lệnh giữ nguyên npm/npx (công cụ, không phải app)
-- Tạo khung app (bước 8)
-- Lưu ý
-
 ## Bảng đổi lệnh của app
 
 Thay chuỗi dài trước, chuỗi ngắn sau (ví dụ `npm --prefix frontend test -- <file>` trước `npm --prefix frontend test`), để chuỗi ngắn không ăn mất một phần chuỗi dài.

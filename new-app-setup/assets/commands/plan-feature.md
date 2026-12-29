@@ -15,7 +15,7 @@ Trước khi bắt đầu, đọc `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `docs/
 - `đã duyệt` hoặc `đang dở`, khi user muốn đổi plan: đổi thành `đang soạn`, ghi điều cần đổi vào `## Cần đổi` và `Bước tiếp theo`, rồi làm như trên.
 - `đã code` hoặc `đã review`: tính năng đã xong, nên phần làm thêm là plan mới, link tới plan cũ.
 
-**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ.
+**Cách hỏi user:** mọi câu hỏi (phỏng vấn, chọn phương án, duyệt, xác nhận) đều hỏi bằng tool `AskUserQuestion` theo cách `CLAUDE.md` ghi, không viết câu hỏi thành văn bản rồi chờ (chỉ hỏi bằng chữ khi session không có tool này).
 
 **Ai chốt:** user chốt nghiệp vụ, giao diện, phạm vi và dữ liệu (lưu gì, giữ hay xóa gì). Agent tự chốt mọi điểm kỹ thuật (kiến trúc, layer, thư viện, cách lưu, cách test), không hỏi user, và ghi lý do. Điểm kỹ thuật làm đổi điều user thấy, hoặc có thể làm mất dữ liệu, thì hỏi user về phần đó, nói bằng hệ quả chứ không bằng thuật ngữ.
 
@@ -67,7 +67,7 @@ Xong mỗi bước 2, 3, 4 thì cập nhật plan nháp: thêm dòng vào bảng
   - Chỉ tải file thật sự dùng, thu về cỡ hiển thị lớn nhất nhân 2 và nén lại (cần công cụ mà máy chưa có thì hỏi trước khi cài).
   - Lưu vào thư mục asset trong `docs/structure.md`, rồi nhúng vào mockup dạng data URI để mockup vẫn là một file tự đủ.
   - Mỗi file một dòng trong `docs/credits.md` (để sau này còn kiểm lại nguồn và license): tên file, link trang gốc, tác giả, license, link license, ngày tải. User bỏ ảnh nào khỏi mockup thì xóa file và dòng đó.
-- Cần màu, font, spacing hay component mới thì cập nhật `DESIGN.md` bằng `impeccable`, rồi cập nhật file token trong code (đường dẫn ở `docs/structure.md`). Hai nơi phải luôn khớp nhau.
+- Cần màu, font, spacing hay component mới thì cập nhật `DESIGN.md` bằng `impeccable`, rồi cập nhật file token trong code (đường dẫn ở `docs/structure.md`; chưa có thì tạo từ `DESIGN.md`). Hai nơi phải luôn khớp nhau.
 
 ### Để `verify-ui` đo được mockup
 `/implement` và `/review-impl` so từng section của app với mockup bằng skill `verify-ui`. Script đo của nó cần mockup theo các quy tắc sau:
@@ -88,7 +88,7 @@ Không dùng được Claude artifact (session không có tool `mcp__claude-arti
 - Mockup là artifact loại `page`. Lần đầu tạo bằng lệnh `artifact '{"action":"publish","type_url":"open-artifacts://type/page","title":"<màn-hình>","location":"workspace"}'`; kết quả có `url` (`open-artifacts://artifact/…`), `root` (thư mục của artifact) và `view_url`. Màn hình đã có artifact thì dùng lại `url` và `root` cũ, không tạo artifact mới.
 - Vẫn sửa file nguồn `docs/design/mockups/<màn-hình>.html` trước, rồi chép đè nó thành `<root>/index.html`; không sửa tay file trong `root`. Mockup phải tự đủ (CSS, token, ảnh nằm trong file), vì chỉ `index.html` được chép sang.
 - Ghi `url`, `root`, `view_url` và file nguồn vào `docs/design/artifacts.md`, ghi rõ là Open Artifacts. Mở trang cho user bằng lệnh `open <url> --browser` và gửi `view_url`. Trước khi sửa theo góp ý, đọc comment trên trang bằng lệnh `comments '{"action":"read","url":"<url>"}'`, sửa xong thì trả lời từng comment.
-- Project chưa có skill này thì hỏi user bằng `AskUserQuestion` có cài không (cần Node.js 22.18+, khoảng 70 MB). Đồng ý thì chạy ở thư mục gốc `npx skills add openartifactsai/open-artifacts-skills --skill open-artifacts -p -a claude-code -y` và thêm `.claude/skills/open-artifacts`, `.agents/skills/open-artifacts/`, `artifacts/` vào `.gitignore`. User không đồng ý, hoặc cài không được, thì chỉ dùng file nguồn trong `docs/design/mockups/`, mở file đó trong trình duyệt cho user xem và báo cho user.
+- Project chưa có skill này thì hỏi user bằng `AskUserQuestion` có cài không (cần Node.js 22.18+, khoảng 70 MB). Đồng ý thì chạy ở thư mục gốc `npx skills add openartifactsai/open-artifacts-skills --skill open-artifacts -p -a claude-code -y` và thêm `.claude/skills/open-artifacts`, `.agents/skills/open-artifacts/`, `/artifacts/` vào `.gitignore`. User không đồng ý, hoặc cài không được, thì chỉ dùng file nguồn trong `docs/design/mockups/`, mở file đó trong trình duyệt cho user xem và báo cho user.
 
 ## 3. Đối chiếu quyết định với code
 - So yêu cầu và design vừa chốt với các ADR trong `docs/adr/`, `docs/structure.md`, `docs/coding-standards.md`, `DESIGN.md` và code hiện có.
