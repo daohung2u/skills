@@ -1,0 +1,20 @@
+[
+  {
+    "url": "sample.html", "width": 760, "height": 400,
+    "click": ["#more"],
+    "marks": [
+      { "sel": "#new", "no": 1 },
+      { "sel": "#more", "fill": true },
+      { "sel": "#menu", "no": 2 },
+      { "text": "awaiting delivery", "style": "text" },
+      { "sel": "#phone", "style": "mask" }
+    ],
+    "crop": "full", "out": "../images/01-full-page.png"
+  },
+  {
+    "url": "sample.html", "width": 760, "height": 400,
+    "click": ["#more"],
+    "marks": [{ "sel": "#more", "fill": true }, { "sel": "#menu", "no": 1 }],
+    "out": "../images/02-close-up.png"
+  }
+]
