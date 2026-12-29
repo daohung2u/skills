@@ -90,5 +90,18 @@ The skill checks each of these and asks before installing anything.
 | `SKILL.md` | The workflow the agent follows |
 | `assets/` | Templates for `CLAUDE.md`, `docs/structure.md`, `docs/coding-standards.md`, the three commands and `settings.json` |
 | `scripts/render_project_files.py` | Assembles the templates for a stack and package manager |
+| `scripts/test/` | Tests of that script |
 | `references/package-managers.md` | Commands for npm, pnpm and bun |
 | `evals/` | Test cases for `claude plugin eval` |
+
+## Tests
+
+The script tests need Python 3 and nothing else. From this folder:
+
+```bash
+npm test --prefix scripts                    # everything
+npm run test:unit --prefix scripts           # edge cases and errors
+npm run test:integration --prefix scripts    # happy path: every stack with every package manager
+```
+
+They cover the script only. The workflow in `SKILL.md` is covered by the cases in `evals/`.

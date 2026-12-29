@@ -1,0 +1,10 @@
+{
+  "name": "new-app-setup-scripts",
+  "private": true,
+  "description": "Tests of the new-app-setup skill's render script. Needs Python 3; no npm or pip dependencies.",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "python3 -B -m unittest discover -s test/unit",
+    "test:integration": "python3 -B -m unittest discover -s test/integration"
+  }
+}

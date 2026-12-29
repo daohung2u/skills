@@ -51,7 +51,7 @@ TOOLING = [
     re.compile(r"npm ci --prefix \.claude/skills/"),
     re.compile(r"npx skills "),
 ]
-APP_NPM = re.compile(r"\bnpx? [a-z]")
+APP_NPM = re.compile(r"\bnp[mx] [a-z@-]")
 
 
 def apply_pm(text: str, pm: str) -> str:
