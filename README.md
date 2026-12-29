@@ -1,6 +1,6 @@
 # skills
 
-[Claude Code](https://code.claude.com/docs/en/skills) skills: two turn Markdown into documents, one sets up a new app project, two research stock photos and UI references for a page, one checks a running UI against its design.
+[Claude Code](https://code.claude.com/docs/en/skills) skills: two turn Markdown into documents, one sets up a new app project, two research stock photos and UI references for a page, one checks a running UI against its design, one annotates screenshots.
 
 | Skill | What it does |
 |---|---|
@@ -10,6 +10,7 @@
 | [`image-research`](image-research/) | Finds free stock photos (Pexels, Unsplash, Pixabay) by theme for a page: browses several result pages, zooms in to check for logos, text, faces and map labels, then writes up one pick per theme with backups. Asks before downloading. The instructions are in Vietnamese. |
 | [`ui-research`](ui-research/) | Collects UI references from design galleries for a page or a block, and writes up what to take and what to leave from each, block by block. Asks before saving anything. The instructions are in Vietnamese. |
 | [`verify-ui`](verify-ui/) | Compares a running web or iOS Simulator app with its Claude Design canvas or HTML mockup: crops each section side by side, scores it on 7 criteria and lists the differences. The instructions are in Vietnamese. |
+| [`chup-highlight`](chup-highlight/) | Takes a screenshot of a web page or HTML file, or an existing image, and highlights parts of it: yellow frames, numbered badges, text highlights and solid masks over private data. The instructions are in Vietnamese. |
 
 The two Markdown skills read the same `doc.json` and `tokens.json`, so one folder of Markdown can become a web page and three office files.
 
@@ -25,9 +26,11 @@ The two Markdown skills read the same `doc.json` and `tokens.json`, so one folde
 
 ![verify-ui comparing a design with the running app](verify-ui/images/01-mobile-spacing.png)
 
+![chup-highlight framing a button and its menu](chup-highlight/images/01-toan-man.png)
+
 ## Install a skill
 
-Paste this into Claude Code, with the skill name you want (`md-document-html`, `md-office-docs`, `new-app-setup`, `image-research`, `ui-research` or `verify-ui`):
+Paste this into Claude Code, with the skill name you want (`md-document-html`, `md-office-docs`, `new-app-setup`, `image-research`, `ui-research`, `verify-ui` or `chup-highlight`):
 
 ```text
 Install the <skill-name> skill from https://github.com/daohung2u/skills for me:
@@ -43,12 +46,13 @@ Or by hand (copy only the skills you want):
 
 ```bash
 git clone --depth 1 https://github.com/daohung2u/skills.git
-cp -R skills/md-document-html skills/md-office-docs skills/new-app-setup skills/image-research skills/ui-research skills/verify-ui ~/.claude/skills/
+cp -R skills/md-document-html skills/md-office-docs skills/new-app-setup skills/image-research skills/ui-research skills/verify-ui skills/chup-highlight ~/.claude/skills/
 npm ci --prefix ~/.claude/skills/md-document-html/scripts
 npm ci --prefix ~/.claude/skills/md-office-docs/scripts
+npm ci --prefix ~/.claude/skills/chup-highlight/scripts
 ```
 
-Requirements: Node.js 20 or later for `md-document-html`, 20.6 or later for `md-office-docs`. `md-office-docs` also needs Chrome, Chromium or Edge for PDF output; DOCX and PPTX work without a browser. `new-app-setup` checks for Node, git, Python 3 and, for desktop apps, Go and Wails, and asks before installing anything. `image-research` builds its contact-sheet tool with `swiftc` from the Xcode Command Line Tools on macOS and uses ImageMagick elsewhere; `ui-research` uses the same tool when both are installed. `verify-ui` needs macOS, Node.js and Google Chrome; mobile apps also need Xcode and [Maestro](https://maestro.dev).
+Requirements: Node.js 20 or later for `md-document-html`, 20.6 or later for `md-office-docs`. `md-office-docs` also needs Chrome, Chromium or Edge for PDF output; DOCX and PPTX work without a browser. `new-app-setup` checks for Node, git, Python 3 and, for desktop apps, Go and Wails, and asks before installing anything. `image-research` builds its contact-sheet tool with `swiftc` from the Xcode Command Line Tools on macOS and uses ImageMagick elsewhere; `ui-research` uses the same tool when both are installed. `verify-ui` needs macOS, Node.js and Google Chrome; mobile apps also need Xcode and [Maestro](https://maestro.dev). `chup-highlight` needs Node.js 20 or later and Google Chrome; finding text inside an existing image also needs macOS with the Xcode Command Line Tools.
 
 Claude Code picks the skills up in new sessions. Each skill's own README has the details.
 
