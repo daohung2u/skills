@@ -10,7 +10,7 @@ The skill writes the ground rules and the commands. It does not write feature co
 
 ## What it does
 
-1. **Checks the tools** it needs: Node and npm, git, Python 3 (optional), and Go plus `wails` for a desktop app. Anything missing is offered for install, and nothing is installed without your yes.
+1. **Checks the tools** it needs: Node and npm, git, Python 3 (optional), and Go plus `wails3` for a desktop app. Anything missing is offered for install, and nothing is installed without your yes.
 2. **Asks for the app name, the stack and the package manager.**
    - Stacks: **HTML** (HTML/CSS/JS with Vite, runs in the browser) or **Go + Wails** (desktop app, Go backend, web frontend).
    - Package managers: npm, pnpm or bun.
@@ -34,7 +34,7 @@ The skill writes the ground rules and the commands. It does not write feature co
    | `.claude/settings.json` | Auto-compact at 85% of a 400k context, thinking always on, advisor on Opus, subagents off |
 
    An existing file is never overwritten silently: you see the diff and choose to merge, keep or replace.
-5. **Scaffolds the app** with Vite or `wails init`, then arranges it into the layers from `docs/structure.md` and adds Vitest and Playwright.
+5. **Scaffolds the app** with Vite or `wails3 init`, then arranges it into the layers from `docs/structure.md` and adds Vitest and Playwright.
 6. **Initialises git** with a `.gitignore` for the stack and, if you want, a first commit.
 
 When it finishes, it offers to start the interview that creates the design system, because `CLAUDE.md` requires one before any feature work.
@@ -79,7 +79,7 @@ Claude Code picks the skill up in new sessions.
 - Node.js and npm, to install the project skills and run Vite, Vitest and Playwright.
 - git, for the last step.
 - Python 3, optional: `scripts/render_project_files.py` assembles the project files. Without Python the skill copies and joins them by hand.
-- Go and [Wails v2](https://wails.io/) for the Go + Wails stack.
+- Go 1.26 or later and [Wails v3](https://v3.wails.io/) (the `wails3` CLI) for the Go + Wails stack.
 
 The skill checks each of these and asks before installing anything.
 

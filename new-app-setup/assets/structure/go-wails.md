@@ -1,15 +1,18 @@
 ## Go + Wails
 ```
 .
-├── main.go                  # entry point: wiring, khởi tạo Wails
-├── wails.json               # config Wails, gồm lệnh cài và build frontend
-├── app.go                   # binding layer: method public cho frontend gọi, mỏng
+├── main.go                  # entry point: wiring, khởi tạo Wails, đăng ký Wails service
+├── <tên>service.go          # binding layer: Wails service (struct đăng ký bằng application.NewService), method public cho frontend gọi, mỏng; mỗi nhóm chức năng một file
+├── Taskfile.yml             # lệnh dev, build, đóng gói; chọn package manager
+├── build/                   # config và icon để build từng hệ điều hành (build/config.yml, Taskfile, Info.plist); commit vào git
+├── bin/                     # kết quả build, không commit
 ├── internal/
 │   ├── domain/              # model + logic thuần (vd tính %, sắp xếp)
-│   ├── service/             # use case + interface cần từ bên ngoài
+│   ├── service/             # use case + interface cần từ bên ngoài (khác Wails service ở gốc, vốn chỉ gọi vào đây)
 │   └── infra/               # implement interface: filesystem, OS, cache, database
+├── frontend/bindings/       # binding TypeScript do wails3 sinh ra từ Wails service; commit, không sửa tay
 ├── frontend/src/
-│   ├── api/                 # nơi duy nhất import wailsjs (binding được sinh ra)
+│   ├── api/                 # nơi duy nhất import frontend/bindings và @wailsio/runtime
 │   ├── features/            # màn hình / tính năng
 │   ├── components/          # UI tái sử dụng, theo DESIGN.md
 │   ├── styles/tokens.css    # file token: CSS variables khớp DESIGN.md, nơi duy nhất định nghĩa màu/font/spacing

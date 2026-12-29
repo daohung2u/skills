@@ -36,7 +36,7 @@ Máy mới thường chưa có Node hay git. Chạy từng lệnh riêng (mỗi 
 | `git --version` | bước 9 |
 | `python3 --version`; không có thì `python --version` (phải ra 3.x), rồi `py --version` | `scripts/render_project_files.py` (bước 3–7). Không bắt buộc: thiếu thì làm theo mục "Không có Python" |
 
-Lệnh báo lỗi, treo hoặc chỉ mở hộp thoại cài đặt thì coi như chưa có. Go và wails kiểm tra ở bước 1, chỉ khi chọn Go + Wails.
+Lệnh báo lỗi, treo hoặc chỉ mở hộp thoại cài đặt thì coi như chưa có. Go và `wails3` kiểm tra ở bước 1, chỉ khi chọn Go + Wails.
 
 Thiếu công cụ thì hỏi user có cài không, đề xuất cách cài chính thức hợp với máy, và chỉ chạy lệnh cài khi user đồng ý. User không cho cài thì đi tiếp: bỏ qua bước cần công cụ đó và ghi lại lệnh để báo ở cuối. Ví dụ thiếu Node: vẫn sinh CLAUDE.md, docs và command, nhưng chưa cài skill và chưa dựng khung.
 
@@ -49,10 +49,10 @@ Hỏi trong cùng một lần gọi:
 
 PM chưa cài thì hỏi trước khi cài (cách cài ở `references/package-managers.md`). Dù chọn PM nào, lệnh của công cụ vẫn là npm/npx: `npx skills …` và `npm ci --prefix .claude/skills/…`.
 
-Chọn Go + Wails thì chạy `go version` rồi `wails doctor`:
-- thiếu Go: hỏi rồi cài theo hướng dẫn chính thức;
-- thiếu `wails`: hỏi rồi chạy `go install github.com/wailsapp/wails/v2/cmd/wails@latest`. File `wails` nằm trong `bin` của `go env GOPATH`; thư mục đó chưa có trong PATH thì gọi bằng đường dẫn đầy đủ;
-- `wails doctor` báo thiếu thư viện hệ thống: báo user và hỏi trước khi cài.
+Stack này dùng Wails v3 bản ổn định. Chọn Go + Wails thì chạy `go version` rồi `wails3 doctor`:
+- thiếu Go, hoặc Go cũ hơn 1.26 (mức Wails v3 cần): hỏi rồi cài theo hướng dẫn chính thức;
+- thiếu `wails3`: hỏi rồi chạy `go install github.com/wailsapp/wails/v3/cmd/wails3@latest` (`@latest` lấy bản ổn định mới nhất, không lấy bản nightly). File `wails3` nằm trong `bin` của `go env GOPATH`; thư mục đó chưa có trong PATH thì gọi bằng đường dẫn đầy đủ. Lệnh `wails` là CLI của Wails v2, không thay được `wails3`; hai CLI nằm cạnh nhau được nên không gỡ bản v2;
+- `wails3 doctor` báo thiếu thư viện hệ thống: báo user và hỏi trước khi cài.
 
 User không cho cài thì làm như bước 0: bỏ qua bước 8 và ghi lại lệnh. Không tự đổi sang stack khác.
 
@@ -138,9 +138,11 @@ Sau khi chép, chỉnh hai chỗ theo app:
 
 Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo thẳng vào đó: lệnh có thể từ chối thư mục không rỗng hoặc đề nghị xóa file.
 
-1. Hỏi template frontend (vanilla-ts, react-ts, svelte-ts…). Đề xuất vanilla-ts nếu app không cần framework.
+1. Hỏi template frontend. Đề xuất bản TypeScript không framework nếu app không cần framework. Tên template khác nhau theo stack:
+   - HTML (Vite): `vanilla-ts`, `vue-ts`, `react-ts`, `svelte-ts`…
+   - Go + Wails: `vanilla`, `vue`, `react`, `svelte` đã là TypeScript; thêm đuôi `-js` là bản JavaScript. Danh sách đầy đủ: `wails3 init -l`.
 2. Tạo khung trong một thư mục tạm ngoài project:
-   - Go + Wails: `wails init -n <tên-app> -t <template> -d <thư-mục-tạm>/<tên-app>`.
+   - Go + Wails: `wails3 init -n <tên-app> -t <template> -mod <module> -d <thư-mục-tạm>`. `-d` là thư mục cha: lệnh tự tạo `<thư-mục-tạm>/<tên-app>`. `<module>` là tên module Go (ví dụ `github.com/<tài-khoản>/<tên-app>`, chưa có repo thì dùng `<tên-app>`); bỏ `-mod` thì module mang tên `changeme`.
    - HTML: lệnh Vite theo PM ở `references/package-managers.md`. Chuyển vào thư mục tạm rồi mới chạy, và chỉ đưa tên app, không đưa đường dẫn tuyệt đối: Vite hiểu đường dẫn tuyệt đối là đường dẫn con của thư mục đang đứng, nên khung sẽ rơi vào trong project mà lệnh vẫn báo thành công. Ví dụ npm: `cd <thư-mục-tạm>` rồi `npm create vite@latest <tên-app> -- --template <template>`. Lệnh hỏi có cài và chạy luôn không thì trả lời không; cài phụ thuộc là việc của bước 4 dưới đây.
    - Lệnh không tạo ra được khung (mất mạng, registry bị chặn) thì không tự viết file của template và không tự đặt phiên bản thư viện: bỏ qua phần còn lại của bước 8 và ghi lại lệnh để báo.
 3. Chuyển file từ thư mục tạm vào project:
@@ -148,10 +150,11 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
    - Không bao giờ chọn xóa file của project.
    - Với pnpm/bun, không chép `package-lock.json` của template.
 4. Sắp lại theo `docs/structure.md`:
-   - Tạo các thư mục layer (thư mục còn trống thì thêm `.gitkeep`, vì git không lưu thư mục trống) và bỏ code mẫu của template, gồm cả font, ảnh và màu nền mẫu; giữ favicon hoặc icon app.
+   - Tạo các thư mục layer (thư mục còn trống thì thêm `.gitkeep`, vì git không lưu thư mục trống) và bỏ code mẫu của template, gồm cả font, ảnh và màu nền mẫu; giữ favicon hoặc icon app. Go + Wails: code mẫu gồm `greetservice.go` cùng dòng đăng ký nó trong `main.go`, event `time` (`application.RegisterEvent` và goroutine gửi giờ), màn hình mẫu trong `frontend/src/`, font, ảnh và `style.css` mẫu trong `frontend/public/`. Giữ nguyên thư mục `build/` và `Taskfile.yml`: đó là config build, không phải kết quả build.
    - Chưa tạo file token: nó được tạo cùng `DESIGN.md` khi làm design system.
-   - Go + Wails dùng pnpm/bun: sửa `frontend:install`, `frontend:build`, `frontend:dev:watcher` trong `wails.json` theo `references/package-managers.md`.
-   - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`). Không đồng ý thì vẫn thêm script và các file cấu hình test dưới đây, rồi ghi lại đủ lệnh cài (gồm Vitest, `@playwright/test`, trình duyệt của Playwright) để báo ở cuối. Go + Wails: nói với user là `wails dev` và `wails build` tự chạy lệnh cài phụ thuộc của frontend.
+   - Go + Wails dùng pnpm/bun: sửa `PACKAGE_MANAGER` trong `Taskfile.yml` ở gốc theo `references/package-managers.md`.
+   - Go + Wails: `build/config.yml` còn tên mẫu (`My Product`, `com.mycompany.myproduct`). Điền mục `info` theo app (tên hiển thị, mã định danh, mô tả; điều chưa biết như tên công ty thì hỏi user), đổi `Title` (`Window 1`) và `Description` mẫu trong `main.go` cho khớp, rồi chạy `wails3 task common:update:build-assets` để tên đó vào `Info.plist` và các file đóng gói khác. Lệnh này ghi đè các file đó, nên chạy trước khi sửa tay chúng.
+   - Hỏi user trước khi cài phụ thuộc. Đồng ý thì cài, thêm Vitest và `@playwright/test` làm dev dependency, và thêm script `"test": "vitest run"` vào `package.json` (Go + Wails: `frontend/package.json`, thêm cả `"test:e2e": "playwright test"`). Không đồng ý thì vẫn thêm script và các file cấu hình test dưới đây, rồi ghi lại đủ lệnh cài (gồm Vitest, `@playwright/test`, trình duyệt của Playwright) để báo ở cuối. Go + Wails: nói với user là `wails3 dev`, `wails3 build` và `wails3 task run:server` tự chạy lệnh cài phụ thuộc của frontend.
    - Tách hai loại test để công cụ này không chạy test của công cụ kia: Vitest chỉ lấy `src/**/*.test.{ts,tsx}` (`test.include` trong `vite.config`), Playwright chỉ lấy thư mục e2e trong `docs/structure.md`.
    - Tạo `playwright.config.ts` (Go + Wails: `frontend/playwright.config.ts`) để Playwright tự bật dev server của Vite trước khi test; không có thì test e2e đầu tiên không có app nào để mở. Lệnh `command` theo PM ở `references/package-managers.md`, ví dụ npm:
      ```ts
@@ -167,8 +170,8 @@ Project đã có CLAUDE.md, `docs/` và `.claude/`, nên không khởi tạo th�
        },
      })
      ```
-     `--strictPort` làm Vite báo lỗi khi cổng bận, thay vì chạy sang cổng khác trong khi Playwright vẫn chờ cổng cũ. `reuseExistingServer` dùng lại server đang chạy trên máy (ví dụ Vite do `wails dev` bật). Go + Wails: server này chỉ có frontend, chưa có binding Go, nên test e2e mở màn hình bằng `?state=` với dữ liệu fake như `/plan-feature` ghi, còn luồng thật qua Go do `go test -tags=integration` kiểm. Tính năng nào cần test e2e với binding thật thì plan chọn chạy qua `wails dev` (cổng 34115) và ghi ADR.
-5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. User không cho cài phụ thuộc thì không chạy (với Go + Wails, `wails build` sẽ tự cài), và báo là chưa kiểm. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
+     `--strictPort` làm Vite báo lỗi khi cổng bận, thay vì chạy sang cổng khác trong khi Playwright vẫn chờ cổng cũ. `reuseExistingServer` dùng lại server đang chạy trên máy (ví dụ Vite do `wails3 dev` bật). Go + Wails: đặt `port = 9245`, đúng cổng mà `wails3 dev` dùng cho Vite; server này chỉ có frontend, chưa có binding Go, nên test e2e mở màn hình bằng `?state=` với dữ liệu fake như `/plan-feature` ghi, còn luồng thật qua Go do `go test -tags=integration` kiểm. Tính năng nào cần test e2e với binding thật thì plan chọn chạy qua `wails3 task run:server` (cổng 8080) và ghi ADR.
+5. Chạy build và test theo lệnh trong CLAUDE.md để chắc khung chạy được. User không cho cài phụ thuộc thì không chạy (với Go + Wails, `wails3 build` sẽ tự cài), và báo là chưa kiểm. Go + Wails: chạy `wails3 build` trước Vitest và Playwright, vì nó sinh `frontend/bindings/`; thiếu thư mục này thì plugin Wails trong `vite.config.ts` báo `Event bindings module not found` và cả Vite, Vitest lẫn Playwright đều không khởi động. Không build được thì ghi `wails3 task common:generate:bindings` vào danh sách lệnh còn lại, đứng trước lệnh test. Khung mới chưa có test nên Vitest báo `No test files found` và Playwright báo `No tests found` (mã thoát khác 0): đó là bình thường, báo đúng như vậy chứ không coi là lỗi. Có gì khác `docs/structure.md` thì cập nhật file đó.
 
 ## 9. Khởi tạo git
 
@@ -177,7 +180,7 @@ Hỏi user có dùng git không (đề xuất: có). Đồng ý thì:
 2. Tạo hoặc bổ sung `.gitignore` theo stack (template có thể đã sinh sẵn):
    - chung: `node_modules/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo`, `.impeccable/review/`, `.impeccable/build/`, `.DS_Store`;
    - HTML: `dist/`;
-   - Go + Wails: `build/bin/`, `frontend/package.json.md5`, `frontend/dist/*` kèm `!frontend/dist/gitkeep`. Template sinh sẵn dòng `frontend/dist` thì thay bằng hai dòng này, vì git không lấy lại được file nằm trong thư mục đã bị ignore. Giữ `frontend/dist/gitkeep` của template (thiếu thì tạo file rỗng) và tạo thêm file rỗng `frontend/public/gitkeep`: Vite xóa `dist` khi build rồi chép `public/` vào, nên file vẫn còn. Lý do: `//go:embed all:frontend/dist` trong `main.go` cần thư mục có file, thiếu thì `go build` và `go test` lỗi trên máy vừa clone;
+   - Go + Wails: `/bin/`, `.task/`, `.wails/`, `frontend/dist/*` kèm `!frontend/dist/gitkeep`. Template sinh sẵn dòng `bin` thì thay bằng `/bin/`, vì `bin` không có `/` đầu sẽ ignore cả thư mục `bin` trong `.claude/skills/`. Template sinh sẵn dòng `frontend/dist` thì thay bằng hai dòng `frontend/dist` ở trên, vì git không lấy lại được file nằm trong thư mục đã bị ignore. Các dòng khác của template thì giữ. Tạo file rỗng `frontend/dist/gitkeep` và `frontend/public/gitkeep`: Vite xóa `dist` khi build rồi chép `public/` vào, nên file vẫn còn. Lý do: `//go:embed all:frontend/dist` trong `main.go` cần thư mục có file, thiếu thì `go build` và `go test` lỗi trên máy vừa clone. Không ignore `build/` (config, icon, Taskfile) và `frontend/bindings/` (code sinh ra, nhưng thiếu nó thì Vite và Vitest không chạy trên máy vừa clone);
    - có skill `open-artifacts` thì thêm `.claude/skills/open-artifacts` (không có `/` cuối, vì nó có thể là symlink), `.agents/skills/open-artifacts/` và `artifacts/`.
 3. Hỏi thêm có tạo commit đầu tiên không (đề xuất: có). `/implement` ghi commit gốc vào plan để `/review-impl` xem đúng phần đã đổi.
 

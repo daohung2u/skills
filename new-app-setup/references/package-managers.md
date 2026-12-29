@@ -18,6 +18,7 @@ Thay chuỗi dài trước, chuỗi ngắn sau (ví dụ `npm --prefix frontend 
 | `npm --prefix frontend run test:e2e` | `pnpm --dir frontend run test:e2e` | `bun --cwd=frontend run test:e2e` |
 | `npm --prefix frontend test -- <file>` | `pnpm --dir frontend run test <file>` | `bun --cwd=frontend run test <file>` |
 | `npm --prefix frontend test` | `pnpm --dir frontend run test` | `bun --cwd=frontend run test` |
+| `npm --prefix frontend run dev` | `pnpm --dir frontend run dev` | `bun --cwd=frontend run dev` |
 | `npm test -- <file>` | `pnpm run test <file>` | `bun run test <file>` |
 | `npm test` | `pnpm run test` | `bun run test` |
 | `npx playwright install chromium` | `pnpm exec playwright install chromium` | `bunx playwright install chromium` |
@@ -45,13 +46,11 @@ Vì vậy máy luôn cần Node.js và npm, kể cả khi app dùng bun.
 
 Lệnh tạo khung chạy khi đang đứng trong thư mục tạm, với `<tên-app>` là tên tương đối (lý do ở bước 8).
 
-Go + Wails: Wails gọi npm qua các key trong `wails.json`. Chọn pnpm hoặc bun thì sửa ba key này (giữ các key khác):
+Go + Wails: Wails v3 chọn PM qua biến `PACKAGE_MANAGER` trong `Taskfile.yml` ở gốc project. `build/Taskfile.yml` có sẵn lệnh cài, build và dev cho từng PM, nên chọn pnpm hoặc bun thì chỉ sửa giá trị mặc định của biến này:
 
-| Key trong `wails.json` | npm (mặc định) | pnpm | bun |
-|---|---|---|---|
-| `frontend:install` | `npm install` | `pnpm install` | `bun install` |
-| `frontend:build` | `npm run build` | `pnpm run build` | `bun run build` |
-| `frontend:dev:watcher` | `npm run dev` | `pnpm run dev` | `bun run dev` |
+```yaml
+  PACKAGE_MANAGER: '{{.PACKAGE_MANAGER | default "npm"}}'   # đổi "npm" thành "pnpm" hoặc "bun"
+```
 
 ## Lưu ý
 - bun: viết `--cwd=frontend` (có dấu `=`). `bun --cwd frontend run …` (có dấu cách) không chạy.
