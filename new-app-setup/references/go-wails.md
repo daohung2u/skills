@@ -24,14 +24,14 @@ wails3 init -n <tên-app> -t <template> -mod <module> -d <thư-mục-tạm> \
 - `-mod` là tên module Go, ví dụ `github.com/<tài-khoản>/<tên-app>`; chưa có repo thì dùng `<tên-app>`. Bỏ `-mod` thì module mang tên `changeme`.
 - Các cờ `-product…` điền tên vào file đóng gói. Đưa ngay ở đây, vì không lệnh nào về sau sửa được tên trong `build/windows/msix/`. Tên công ty hoặc tác giả thì hỏi user cùng lúc hỏi template; mã định danh có dạng `com.<công-ty>.<tên-app-viết-liền>`.
 
-## Bỏ code mẫu và điền tên app (bước 8, việc 4)
+## Bỏ code mẫu và điền tên (bước 8, việc 4)
 
 Làm theo thứ tự, vì lệnh ở cuối ghi đè các file đóng gói:
 1. **Go:** xóa `greetservice.go` và dòng đăng ký nó trong `main.go`; bỏ event `time` (`application.RegisterEvent` và goroutine gửi giờ) cùng import không còn dùng. Bỏ `BackgroundColour` của cửa sổ: nền tối mẫu làm chữ chưa có style khó đọc, và màu nền thật do design system quyết định.
 2. **Frontend:** bỏ màn hình mẫu trong `frontend/src/`. Trong `frontend/public/`, bỏ font, ảnh nền, logo framework và `style.css`, giữ `wails.png` vì `index.html` dùng nó làm favicon. Xóa cả `frontend/Inter Font License.txt`.
-3. **`frontend/index.html`:** bỏ dòng `<link>` tới `/style.css` và phần thân mẫu, chỉ giữ thẻ gốc để gắn app và thẻ `<script>`; đổi `<title>` thành tên app.
+3. **`frontend/index.html`:** bỏ dòng `<link>` tới `/style.css` và phần thân mẫu, chỉ giữ thẻ gốc để gắn app và thẻ `<script>`.
 4. **Giữ nguyên** thư mục `build/` và `Taskfile.yml`: đó là config build, không phải kết quả build. Chọn pnpm hoặc bun thì sửa `PACKAGE_MANAGER` trong `Taskfile.yml` ở gốc theo `references/package-managers.md`.
-5. **Tên app:** `wails3 init` không điền `build/config.yml`, nên mục `info` ở đó còn tên mẫu (`My Product`, `com.mycompany.myproduct`). Điền cùng giá trị đã đưa vào các cờ `-product…`, vì lệnh ngay dưới đây lấy từ file này. Đổi cả `Title` (`Window 1`) và `Description` mẫu trong `main.go`, và `name` trong `frontend/package.json`.
+5. **Tên hiển thị:** `wails3 init` không điền `build/config.yml`, nên mục `info` ở đó còn tên mẫu (`My Product`, `com.mycompany.myproduct`). Điền cùng giá trị đã đưa vào các cờ `-product…`, vì lệnh ngay dưới đây lấy từ file này. Trong `main.go`, đổi `Title` (`Window 1`) thành tên hiển thị và thay `Description` mẫu. `name` trong `frontend/package.json` là tên app.
 6. Chạy `wails3 task common:update:build-assets` để `Info.plist` và file đóng gói của Windows, Linux khớp `config.yml`. Lệnh này ghi đè các file đó, nên chạy trước khi sửa tay chúng.
 
 ## Cấu hình test (bước 8, việc 6)

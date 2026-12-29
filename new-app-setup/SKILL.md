@@ -46,6 +46,7 @@ Thiếu công cụ thì hỏi user có cài không, đề xuất cách cài chí
 
 Hỏi trong cùng một lần gọi:
 - **Tên app** (tên khung ở bước 8): đề xuất tên thư mục project, chữ thường nối gạch ngang; lựa chọn thứ hai lấy từ ý tưởng app. Tên thư mục quá chung (`project`, `app`, `new`, `test`…) thì đề xuất tên lấy từ ý tưởng app trước.
+- **Tên hiển thị** (chữ trên màn hình, `<title>`, tên cửa sổ và file đóng gói): đề xuất tên viết bình thường, có dấu, lấy từ ý tưởng app, ví dụ `Lịch tập gym` cho `lich-tap-gym`.
 - **Stack:** HTML (HTML/CSS/JS với Vite, chạy trên trình duyệt) hoặc Go + Wails (app desktop, backend Go, frontend web).
 - **Package manager cho frontend:** npm, pnpm hoặc bun. Đề xuất cái đã có (`pnpm --version`, `bun --version`), không có thì npm (đi kèm Node).
 
@@ -122,7 +123,7 @@ Sinh vào một thư mục tạm **ngoài** project (dùng lệnh Python tìm đ
 python3 <skill-dir>/scripts/render_project_files.py --stack <go-wails|html> --pm <npm|pnpm|bun> --out <thư-mục-tạm>
 ```
 
-Script ghép file từ `assets/` và đổi lệnh theo PM. Thoát mã 2 thì sửa tay các dòng nó in ra theo `references/package-managers.md`. Ngoài lệnh theo PM, hai chỗ chỉnh theo app ở dưới và việc cập nhật `docs/structure.md` ở bước 8, không sửa câu chữ trong các file này: ba command dựa vào nhau theo đúng tên mục và đường dẫn.
+Script ghép file từ `assets/` và đổi lệnh theo PM. Thoát mã 2 thì sửa tay các dòng nó in ra theo `references/package-managers.md`. Ngoài lệnh theo PM, đoạn mô tả app ở dưới và việc cập nhật `docs/structure.md` ở bước 8, không sửa câu chữ trong các file này: ba command dựa vào nhau theo đúng tên mục và đường dẫn.
 
 **Không có Python:** ghép `assets/claude-md/base.md` + `stack-<stack>.md` thành `CLAUDE.md`, `assets/structure/base.md` + `<stack>.md` thành `docs/structure.md`, chép nguyên `coding-standards.md` vào `docs/`, `commands/*.md` vào `.claude/commands/`, `settings.json` vào `.claude/`; pnpm/bun thì đổi lệnh theo `references/package-managers.md`.
 
@@ -133,9 +134,7 @@ Chép vào đúng đường dẫn trong project (command ở `.claude/commands/`
 - **Đã có file giống hệt:** bỏ qua, không hỏi.
 - **Đã có file khác nội dung:** cho user xem khác biệt (bằng công cụ diff có trên máy, ví dụ `git diff --no-index <cũ> <mới>`) rồi hỏi gộp, giữ bản cũ hay thay. Với CLAUDE.md, đề xuất giữ phần của user và thêm các mục còn thiếu. Với `.claude/settings.json`, gộp key (giữ key cũ của user, thêm key mới, gộp mảng `permissions.deny`).
 
-Sau khi chép, chỉnh hai chỗ theo app:
-- **CLAUDE.md:** thêm ngay dưới `# CLAUDE.md` một đoạn mô tả app bằng lời của user (một hai câu: app làm gì, cho ai).
-- **`docs/structure.md`:** có tên ví dụ (như `<tên>service.go` của Go + Wails) thì đổi cho khớp app; giữ nguyên các layer và quy tắc.
+Sau khi chép, thêm vào CLAUDE.md, ngay dưới `# CLAUDE.md`, một đoạn mô tả app bằng lời của user (một hai câu: app làm gì, cho ai).
 
 `.claude/settings.json` là config Claude Code của project: auto-compact ở 85% của cửa sổ 400k token, luôn bật thinking, advisor dùng opus, chặn tool `Agent` (không dùng subagent).
 
@@ -159,8 +158,8 @@ Làm bảy việc sau theo thứ tự. **Go + Wails:** đọc `references/go-wai
 4. **Sắp lại theo `docs/structure.md`:**
    - Tạo các thư mục code và test trong cây (thư mục con của `docs/` thì các command tự tạo khi cần). Thư mục còn trống thì thêm `.gitkeep`, vì git không lưu thư mục trống.
    - Bỏ code mẫu của template, gồm cả font, ảnh, màu nền và README mẫu; giữ favicon hoặc icon app. Bỏ luôn dòng import và thẻ `<link>` trỏ tới file đã xóa.
-   - Để lại một màn hình tối thiểu chỉ hiện tên app, không style, để khung vẫn build và mở được. Hiện tên cho người đọc (`Lịch tập gym`, không phải `lich-tap-gym`), cũng dùng cho `<title>`, và đặt chữ trong `strings/` như `docs/coding-standards.md` yêu cầu.
-   - Đổi `lang` trong `index.html` theo ngôn ngữ của giao diện (template để `en`).
+   - Để lại một màn hình tối thiểu chỉ hiện tên hiển thị, không style, để khung vẫn build và mở được. Đặt chữ đó trong `strings/` như `docs/coding-standards.md` yêu cầu.
+   - Trong `index.html`, đổi `<title>` thành tên hiển thị và `lang` theo ngôn ngữ của giao diện (template để `en`).
    - Chưa tạo file token: nó được tạo cùng `DESIGN.md` khi làm design system.
    - User chọn template JavaScript thì đổi đuôi `.ts`, `.tsx` thành `.js`, `.jsx` trong `docs/structure.md` và trong các file cấu hình ở việc 6.
 5. **Phụ thuộc.** Hỏi user trước khi cài, gồm cả trình duyệt của Playwright (lệnh ở `CLAUDE.md`).
@@ -212,7 +211,7 @@ Hỏi user có dùng git không (đề xuất: có). Đồng ý thì:
 ## Báo lại
 
 Báo ngắn gọn:
-- tên app, stack và package manager;
+- tên app, tên hiển thị, stack và package manager;
 - skill mới cài và skill đã có sẵn;
 - đường dẫn các file đã tạo;
 - khung app, và build/test có chạy được không;
